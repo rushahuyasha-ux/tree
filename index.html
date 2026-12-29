@@ -1,0 +1,4050 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Родовідне дерево: Берченки • Сухови • Шкроботи • Васьки • Гриньки • Рибалки • Ляшенки</title>
+  <style>
+    :root {
+      --bg-deep: #0d1712;
+      --bg-panel: #122019;
+      --bg-card-top: #1a2e23;
+      --bg-card-bot: #101c15;
+      --gold: #e5a93c;
+      --gold-light: #ffd97d;
+      --gold-soft: rgba(229, 169, 60, 0.32);
+      --emerald-text: #d7efe2;
+      --emerald-muted: rgba(196, 233, 213, 0.72);
+      --cream: #f4efe4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-deep);
+      color: var(--cream);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* ==================== TOP HEADER ==================== */
+    .topbar {
+      z-index: 40;
+      padding: 10px 16px;
+      background: rgba(18, 32, 25, 0.96);
+      border-bottom: 1px solid rgba(229, 169, 60, 0.28);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.28), rgba(20, 83, 55, 0.5));
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: #fcd34d;
+      box-shadow: inset 0 0 12px rgba(229, 169, 60, 0.2);
+    }
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      color: #fcd34d;
+      letter-spacing: 0.2px;
+      line-height: 1.22;
+    }
+    .brand p {
+      font-size: 0.7rem;
+      color: var(--emerald-muted);
+      margin-top: 2px;
+    }
+    .brand p strong { color: #fde68a; }
+
+    /* Live Search */
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 320px;
+      min-width: 200px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: #09110d;
+      border: 1px solid rgba(229, 169, 60, 0.36);
+      color: #fef3c7;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-input::placeholder { color: rgba(167, 243, 208, 0.42); }
+    .search-input:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #fde68a;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .search-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      background: #15251d;
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      border-radius: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      max-height: 270px;
+      overflow-y: auto;
+      z-index: 90;
+      display: none;
+    }
+    .search-dropdown.open { display: block; }
+    .search-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(20, 83, 45, 0.5);
+      padding: 8px 12px;
+      color: var(--cream);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.14s;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: rgba(229, 169, 60, 0.16); }
+    .search-item-title { font-size: 0.78rem; font-weight: 700; color: #fef3c7; }
+    .search-item-sub { font-size: 0.68rem; color: var(--emerald-muted); margin-top: 1px; }
+    .search-item-gen {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(229, 169, 60, 0.2);
+      color: #fde68a;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Action Buttons */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(229, 169, 60, 0.34);
+      background: #1a2d23;
+      color: #fef3c7;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-pill:hover { background: #233c2f; border-color: rgba(251, 191, 36, 0.6); }
+    .btn-pill.emerald {
+      background: #047857;
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #fff;
+    }
+    .btn-pill.emerald:hover { background: #059669; }
+    .btn-pill.gold {
+      background: rgba(217, 119, 6, 0.28);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+    .btn-pill.gold:hover { background: rgba(217, 119, 6, 0.44); }
+    .btn-pill.active-mode {
+      background: #f59e0b;
+      color: #0d1712;
+      border-color: #fde68a;
+      font-weight: 800;
+    }
+
+    /* ==================== FILTER BAR ==================== */
+    .filterbar {
+      z-index: 30;
+      padding: 6px 16px;
+      background: rgba(15, 28, 22, 0.92);
+      border-bottom: 1px solid rgba(6, 78, 59, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .filter-chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      background: #172820;
+      color: rgba(209, 250, 229, 0.86);
+      border: 1px solid rgba(6, 95, 70, 0.7);
+      transition: all 0.15s ease;
+    }
+    .filter-chip:hover { border-color: rgba(245, 158, 11, 0.55); }
+    .filter-chip.active {
+      background: #f59e0b;
+      color: #0f1913;
+      border-color: #fcd34d;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+    }
+
+    /* ==================== TREE CANVAS ==================== */
+    .viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      cursor: grab;
+      background: radial-gradient(circle at 50% 60%, rgba(28, 59, 43, 0.48) 0%, rgba(12, 22, 17, 0.96) 72%, #08100c 100%);
+    }
+    .viewport.panning { cursor: grabbing; }
+    .viewport.drag-mode { cursor: move; }
+
+    .grid-dots {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      background-image: radial-gradient(#d8b26e 0.85px, transparent 0.85px);
+      background-size: 32px 32px;
+    }
+
+    .stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    svg.tree-svg {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .blood-path {
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+    .blood-path.highlighted {
+      stroke: #ffd97d !important;
+      stroke-width: 5.5px !important;
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 8px rgba(255, 217, 125, 0.65));
+    }
+    .marriage-line {
+      transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+    .marriage-line.highlighted {
+      stroke: #ffe082 !important;
+      stroke-width: 4.4px !important;
+      stroke-dasharray: none !important;
+    }
+
+    /* ==================== PERSON NODE CARDS ==================== */
+    .person-node {
+      position: absolute;
+      width: 186px;
+      border-radius: 16px;
+      padding: 10px 10px 9px;
+      text-align: center;
+      cursor: pointer;
+      background: linear-gradient(180deg, rgba(26, 46, 35, 0.96) 0%, rgba(16, 28, 21, 0.97) 100%);
+      border: 1px solid rgba(229, 169, 60, 0.32);
+      border-top-width: 4px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.48);
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.22s ease, border-color 0.2s ease;
+      z-index: 15;
+    }
+    .person-node.root-node {
+      background: linear-gradient(180deg, #352711 0%, #1b180f 100%);
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45), 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+    .person-node.archive-node {
+      background: linear-gradient(180deg, rgba(35, 29, 48, 0.96) 0%, rgba(20, 18, 29, 0.97) 100%);
+      border-style: dashed;
+      border-top-style: solid;
+      border-color: rgba(179, 136, 235, 0.45);
+    }
+
+    /* HOVER ENLARGEMENT + ICON ENLARGEMENT */
+    .person-node:hover,
+    .person-node.is-hovered {
+      transform: translate(-50%, -50%) scale(1.16);
+      z-index: 48;
+      box-shadow: 0 0 0 2px #fcd34d, 0 16px 36px rgba(229, 169, 60, 0.3);
+    }
+    .person-node:hover .avatar-ring {
+      transform: scale(1.14);
+      box-shadow: 0 0 16px rgba(255, 217, 125, 0.55);
+    }
+    .person-node.in-lineage:not(:hover):not(.is-expanded) {
+      box-shadow: 0 0 0 2px rgba(255, 217, 125, 0.78), 0 10px 24px rgba(229, 169, 60, 0.24);
+      z-index: 32;
+    }
+    .person-node.dimmed-rel { opacity: 0.23; }
+    .person-node.dimmed-filter { opacity: 0.12; }
+
+    /* Top Badges */
+    .badge-living {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      background: #10b981;
+      color: #06150e;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .badge-ww2 {
+      position: absolute;
+      top: -11px;
+      right: 7px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      background: #f59e0b;
+      color: #1a1205;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .star-direct {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 11px;
+      color: #fcd34d;
+    }
+
+    /* Avatar Medallion with Photo Slot */
+    .avatar-ring {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      padding: 2.5px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #13221a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 0.95rem;
+      position: relative;
+    }
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-cam-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #182b21;
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fde68a;
+    }
+
+    .card-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fffbeb;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-maiden {
+      font-size: 10px;
+      color: rgba(252, 211, 77, 0.9);
+      font-style: italic;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .card-dates {
+      font-size: 10px;
+      color: rgba(167, 243, 208, 0.8);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-place {
+      font-size: 9.5px;
+      color: rgba(110, 231, 183, 0.68);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==================== INLINE EXPANDED CARD ON CLICK ==================== */
+    .person-node.is-expanded {
+      width: 390px;
+      z-index: 80 !important;
+      transform: translate(-50%, -50%) scale(1) !important;
+      text-align: left;
+      padding: 15px;
+      cursor: default;
+      user-select: text;
+      background: linear-gradient(180deg, #182b21 0%, #0f1b14 100%);
+      box-shadow: 0 0 0 2px #fbbf24, 0 26px 60px rgba(0, 0, 0, 0.82);
+    }
+    .person-node.is-expanded .compact-view { display: none; }
+    .expanded-view { display: none; }
+    .person-node.is-expanded .expanded-view { display: block; }
+
+    .exp-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(229, 169, 60, 0.22);
+      position: relative;
+    }
+    .exp-photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .exp-avatar-ring {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      padding: 3px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    }
+    .exp-upload-lbl {
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      cursor: pointer;
+    }
+    .exp-upload-lbl:hover { background: rgba(245, 158, 11, 0.38); }
+
+    .exp-head-info { flex: 1; min-width: 0; padding-right: 22px; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+    .exp-tag {
+      font-size: 9.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.1);
+      color: #fde68a;
+    }
+    .exp-title {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.24;
+    }
+    .exp-status {
+      font-size: 10.5px;
+      color: #a7f3d0;
+      margin-top: 3px;
+    }
+    .exp-close-btn {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      background: rgba(0,0,0,0.35);
+      color: #fde68a;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .exp-close-btn:hover { background: rgba(229, 169, 60, 0.25); }
+
+    .exp-scroll {
+      max-height: 330px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .exp-scroll::-webkit-scrollbar { width: 5px; }
+    .exp-scroll::-webkit-scrollbar-thumb { background: rgba(229, 169, 60, 0.4); border-radius: 6px; }
+
+    .exp-box {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(24, 42, 33, 0.88);
+      border: 1px solid rgba(6, 95, 70, 0.6);
+      line-height: 1.42;
+    }
+    .exp-box.military {
+      background: linear-gradient(135deg, rgba(46, 35, 16, 0.95), rgba(24, 38, 28, 0.95));
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .exp-box-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fcd34d;
+      margin-bottom: 5px;
+    }
+    .award-pill {
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+    }
+    .rel-group { margin-top: 4px; }
+    .rel-chip {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: rgba(6, 95, 70, 0.5);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #fef3c7;
+      cursor: pointer;
+    }
+    .rel-chip:hover { background: rgba(245, 158, 11, 0.32); border-color: #fbbf24; }
+
+    .archive-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+    .ext-link {
+      display: inline-block;
+      margin-top: 5px;
+      color: #fcd34d;
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 11px;
+    }
+
+    .exp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(229, 169, 60, 0.22);
+    }
+    .exp-act-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      background: #1b2f24;
+      color: #fef3c7;
+    }
+    .exp-act-btn:hover { background: #264233; }
+    .exp-act-btn.edit { background: #f59e0b; color: #101a14; border-color: #fcd34d; }
+
+    /* ==================== FLOATING HUD & LEGEND ==================== */
+    .hud-bottom-left {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 16px;
+      background: rgba(19, 34, 26, 0.94);
+      border: 1px solid rgba(229, 169, 60, 0.38);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+    }
+    .hud-btn {
+      background: transparent;
+      border: none;
+      color: #fef3c7;
+      padding: 6px 9px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hud-btn:hover { background: rgba(245, 158, 11, 0.22); }
+    .zoom-pct {
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 46px;
+      text-align: center;
+      color: #fde68a;
+    }
+
+    .legend-bottom-right {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(19, 34, 26, 0.92);
+      border: 1px solid rgba(229, 169, 60, 0.32);
+      font-size: 11px;
+      color: rgba(209, 250, 229, 0.9);
+      backdrop-filter: blur(8px);
+    }
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    /* ==================== MODAL (EDIT / ADD) ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: #15251d;
+      border: 1px solid rgba(229, 169, 60, 0.5);
+      border-radius: 18px;
+      color: var(--cream);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(229, 169, 60, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { font-size: 0.95rem; color: #fcd34d; }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+    .f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .f-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .f-lbl { display: block; color: rgba(167, 243, 208, 0.85); margin-bottom: 4px; font-weight: 600; }
+    .f-inp {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #0b140f;
+      border: 1px solid rgba(229, 169, 60, 0.4);
+      color: #fff;
+      font-size: 0.8rem;
+      font-family: inherit;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(229, 169, 60, 0.25);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .btn-danger {
+      margin-right: auto;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #0d1712;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 900px) {
+      .legend-bottom-right { display: none; }
+      .person-node.is-expanded { width: 325px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="topbar" data-ui="true">
+    <div class="brand">
+      <div class="brand-emblem">✦</div>
+      <div>
+        <h1>Родовідне дерево: Берченки • Сухови • Шкроботи • Васьки • Гриньки • Рибалки • Ляшенки</h1>
+        <p>VI поколінь (1840–2026) • Ромни • х. Шкроботи • Овеча • Хоружівка • Великі Будки • <strong id="totalCountLbl">70 осіб у дереві</strong></p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Пошук родича, села або нагороди...">
+      <button id="searchClear" class="search-clear">✕</button>
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-pill emerald" id="btnAddPerson">＋ Додати особу</button>
+      <button class="btn-pill" id="btnDragMode" title="Перетягувати картки мишею на полотні">✥ Рухати картки</button>
+      <button class="btn-pill gold" id="btnSaveHtml" title="Завантажити готовий оновлений index.html для GitHub або Telegram">💾 Зберегти HTML</button>
+      <button class="btn-pill" id="btnExportJson" title="Експорт tree_data.json">⬇ JSON</button>
+      <label class="btn-pill" title="Імпортувати tree_data.json">
+        ⬆ Імпорт
+        <input type="file" id="inpImportJson" accept=".json" style="display:none">
+      </label>
+      <button class="btn-pill" id="btnReset" title="Скинути локальні правки браузера до бази у файлі">↺</button>
+    </div>
+  </header>
+
+  <!-- ==================== ФІЛЬТРИ ГІЛОК ==================== -->
+  <nav class="filterbar" id="filterBar" data-ui="true"></nav>
+
+  <!-- ==================== ІНТЕРАКТИВНЕ ПОЛОТНО ==================== -->
+  <main class="viewport" id="viewport">
+    <div class="grid-dots"></div>
+
+    <div class="stage" id="stage">
+      <svg class="tree-svg" id="treeSvg"></svg>
+      <div id="nodesContainer"></div>
+    </div>
+
+    <div class="hud-bottom-left" data-ui="true">
+      <button class="hud-btn" id="btnZoomIn" title="Наблизити">＋</button>
+      <span class="zoom-pct" id="zoomPct">42%</span>
+      <button class="hud-btn" id="btnZoomOut" title="Віддалити">－</button>
+      <span style="width:1px; height:18px; background:rgba(229,169,60,0.3); margin:0 3px;"></span>
+      <button class="hud-btn" id="btnCenterDmytro">🎯 На Дмитра</button>
+      <button class="hud-btn" id="btnFitAll">⛶ Увесь рід</button>
+    </div>
+
+    <div class="legend-bottom-right" id="legendBox" data-ui="true"></div>
+  </main>
+
+  <!-- ==================== МОДАЛЬНЕ ВІКНО РЕДАГУВАННЯ / ДОДАВАННЯ ==================== -->
+  <div class="modal-overlay" id="modalOverlay" data-ui="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- =========================================================================
+       ЄДИНИЙ БЛОК ДАНИХ РОДОВОДУ (ЛЕГКО ОНОВЛЮВАТИ ВРУЧНУ АБО ЧЕРЕЗ ЧАТ)
+       Фотографії підтягуються автоматично:
+       1) із поля "photo" (base64 або URL), АБО
+       2) автоматично з папки photos/<id>.jpg поруч із index.html на GitHub!
+       ========================================================================= -->
+  <script id="rodovidDataBlock">
+/* === RODOVID_DATA_START === */
+window.RODOVID_INITIAL_PEOPLE = [
+  {
+    "id": "mykhailo_hrynko",
+    "name": "Гринько Михайло",
+    "maidenName": "",
+    "birth": "~1850–1870",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський пов., Полтавська губ.",
+    "death": "до сер. XX ст.",
+    "deathPlace": "с. Великі Будки",
+    "status": "Факт імені (патронім V пок.) + сповідні розписи 1840 р.",
+    "confidence": "Висока",
+    "generation": 6,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 3440,
+    "y": 165,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення Шкробот (Гринько) Надії Миколаївни; індекс сповідних розписів Преображенської церкви с. Великі Будки 1840 р.",
+    "archiveRef": "ДАСО, Ф. 960, оп. 3; Ф. 974, оп. 1; ЦДІАК Ф. 127, оп. 1015 (арк. 581)",
+    "link": "http://www.surnameindex.info/info/poltava/romny/velikiebudki/index.html",
+    "notes": "Прапрапрадід Дмитра (VI покоління). Батько Григорія Михайловича Гринька та Марії Михайлівни Штурко (1898/99 р.н.). Рід Гриньків документально фіксується у сповідних розписах Преображенської церкви с. Великі Будки вже у 1840 році."
+  },
+  {
+    "id": "vasyl_liashenko",
+    "name": "Ляшенко Василь",
+    "maidenName": "",
+    "birth": "~1850–1868",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський пов., Полтавська губ.",
+    "death": "уточнюється",
+    "deathPlace": "с. Великі Будки",
+    "status": "Факт імені (патронім V пок.) + сповідні розписи 1840 р.",
+    "confidence": "Висока",
+    "generation": 6,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 3920,
+    "y": 165,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення Шкробот (Гринько) Надії Миколаївни; сповідні розписи Преображенської церкви с. Великі Будки 1840 р.",
+    "archiveRef": "ДАСО, Ф. 974, оп. 1; Ф. 1188 (метрики 1887–1888 рр.)",
+    "link": "http://www.surnameindex.info/info/poltava/romny/velikiebudki/index.html",
+    "notes": "Прапрапрадід Дмитра (VI покоління). Батько Параски Василівни Гринько (Ляшенко, нар. 1887–1888). Рід Ляшенків зафіксований у с. Великі Будки вже у 1840 році."
+  },
+  {
+    "id": "hryhorii_oryshka_father",
+    "name": "Григорій (батько Оришки Рибалко)",
+    "maidenName": "",
+    "birth": "~1855–1875",
+    "birthPlace": "імовірно с. Великі Будки Роменського пов.",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Факт імені (з по батькові Оришки Григорівни)",
+    "confidence": "Висока",
+    "generation": 6,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 4620,
+    "y": 165,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення Шкробот (Гринько) Надії Миколаївни (23.12.2026).",
+    "archiveRef": "ДАСО, Ф. 974, оп. 1; Ф. 1188; Ф. Р-7720, оп. 13, спр. 157",
+    "link": "",
+    "notes": "Прапрапрадід Дмитра (VI покоління). Батько прапрабабусі Оришки (канонічно Ірини) Григорівни Рибалко. Родове прізвище встановиться із запису про шлюб Тимофія та Оришки."
+  },
+  {
+    "id": "pradid_berchenko_v",
+    "name": "Прапрадід Берченко (батько Галини й Василя)",
+    "maidenName": "",
+    "birth": "~1895–1920",
+    "birthPlace": "м. Ромни / Роменський повіт Полтавської губ.",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Логічна реконструкція (очікує опитування бабусі Галини)",
+    "confidence": "Робоча ланка",
+    "generation": 5,
+    "branch": "paternal",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 680,
+    "y": 435,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення; монографія В. Кривошеї «Козацька еліта Гетьманщини» (сотники Кіндрат та Іван Берченки 1680-х рр.).",
+    "archiveRef": "ДАСО, Ф. 960, оп. 3; Ф. 965, оп. 1; Ф. Р-7720, оп. 25 (м. Ромни)",
+    "link": "https://daso.archives.gov.ua/wp-content/earchives/metrika2.php",
+    "notes": "Батько живої бабусі Галини, її брата-двійні Василя Берченка (батька Зої Берченко) та сестер Ніни і Ліди. Корінний 300-літній козацько-міщанський рід Берченків Роменщини."
+  },
+  {
+    "id": "pradid_sukhov_v",
+    "name": "Прапрадід Сухов (батько діда Василя)",
+    "maidenName": "",
+    "birth": "~1895–1925",
+    "birthPlace": "уточнюється у бабусі Галини",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Очікує ім’я з пам’ятника діда Василя / слів бабусі Галини",
+    "confidence": "Робоча ланка",
+    "generation": 5,
+    "branch": "paternal",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 1160,
+    "y": 435,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення.",
+    "archiveRef": "Центральне кладовище м. Ромни (напис по батькові на могилі діда Василя)",
+    "link": "",
+    "notes": "Батько діда Василя Сухова. Ім’я миттєво встановиться з по батькові діда Василя на пам’ятнику в м. Ромни або під час розмови з бабусею Галиною."
+  },
+  {
+    "id": "avram_shkrobot",
+    "name": "Шкробот Аврам (Авраам / Абрам)",
+    "maidenName": "",
+    "birth": "~1880–1902",
+    "birthPlace": "козацький хутір Шкроботи (1,5 км від с. Овеча, Рубанська с/р)",
+    "death": "уточнюється",
+    "deathPlace": "імовірно х. Шкроботи",
+    "status": "Підтверджений прямий предок (з по батькові Карпа Аврамовича)",
+    "confidence": "Висока",
+    "generation": 5,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 1960,
+    "y": 435,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026); картка ЦАМО Карпа Абрамовича Шкробота; карта Шуберта 1826–1840 рр. («хуторъ Шкроботовъ»).",
+    "archiveRef": "ДАСО, Ф. 960, оп. 3; Ф. 1188 (парафії с. Томашівка / с. Хоружівка / с. Малі Будки); збірник ДАСО «Повстанський рух» (стор. 225, 236, 238)",
+    "link": "https://daso.archives.gov.ua/wp-content/home/info/nashi-vydannya/18_povstannya.pdf",
+    "notes": "Прапрадід Дмитра (V покоління), козак родового хутора Шкроботи (КОАТУУ 5923585003, Рубанська с/р), батько фронтовика Карпа Аврамовича Шкробота (1923–2004)."
+  },
+  {
+    "id": "havrylo_vasko",
+    "name": "Васько Гаврило",
+    "maidenName": "",
+    "birth": "~1880–1900",
+    "birthPlace": "с. Хоружівка, Хоружівська вол., Роменський повіт, Полтавська губ.",
+    "death": "уточнюється",
+    "deathPlace": "с. Хоружівка",
+    "status": "Підтверджений прямий предок (з по батькові Марії Гаврилівни)",
+    "confidence": "Висока",
+    "generation": 5,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 2300,
+    "y": 435,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії; списки козаків Роменського повіту 1795–1811 рр. (козак Васько Гаврило Григорович).",
+    "archiveRef": "ДАСО, Ф. 960, оп. 3; Ф. 1188, оп. 2 (Михайлівська та Катеринівська церкви с. Хоружівка); Ф. Р-7720, оп. 10 (1921 р.)",
+    "link": "http://forum.genoua.name/viewtopic.php?id=31245",
+    "notes": "Прапрадід Дмитра (V покоління), батько прабабусі Марії Гаврилівни Шкробот (Васько, 17.02.1921–2009). Проживав у с. Хоружівка поруч із родиною Ющенків. Козацький рід Васьків із традиційним ім’ям Гаврило документується на Роменщині з кінця XVIII ст."
+  },
+  {
+    "id": "mariia_shturko",
+    "name": "Штурко Марія Михайлівна",
+    "maidenName": "Гринько",
+    "birth": "1898 або 1899",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський повіт",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 5,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 3320,
+    "y": 435,
+    "fatherId": "mykhailo_hrynko",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "hryhorii_hrynko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Усне свідчення бабусі Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "ДАСО, Ф. 1188 (метрична книга Преображенської ц. с. Великі Будки за 1898–1899 рр.)",
+    "link": "",
+    "notes": "Рідна сестра прапрадіда Григорія Михайловича Гринька, донька Михайла Гринька. У шлюбі — Штурко."
+  },
+  {
+    "id": "hryhorii_hrynko",
+    "name": "Гринько Григорій Михайлович",
+    "maidenName": "",
+    "birth": "~1888–1900",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський повіт",
+    "death": "уточнюється",
+    "deathPlace": "с. Великі Будки",
+    "status": "Підтверджений прямий предок",
+    "confidence": "Висока",
+    "generation": 5,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 3580,
+    "y": 435,
+    "fatherId": "mykhailo_hrynko",
+    "motherId": "",
+    "spouseIds": [
+      "paraska_liashenko"
+    ],
+    "siblingIds": [
+      "mariia_shturko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Усне свідчення онуки — Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "ДАСО, Ф. 974, оп. 1; Ф. 1188 (Преображенська церква с. Великі Будки)",
+    "link": "https://daso.archives.gov.ua/wp-content/earchives/metrika2.php",
+    "notes": "Прапрадід Дмитра (V покоління). Син Михайла Гринька, чоловік Параски Василівни Ляшенко. Батько п’ятьох дітей: Миколи (1924), Віктора, Івана, Тетяни та Катерини."
+  },
+  {
+    "id": "paraska_liashenko",
+    "name": "Гринько Параска Василівна",
+    "maidenName": "Ляшенко",
+    "birth": "1887 або 1888",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський повіт",
+    "death": "уточнюється",
+    "deathPlace": "с. Великі Будки",
+    "status": "Підтверджений прямий предок",
+    "confidence": "Висока",
+    "generation": 5,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 3920,
+    "y": 435,
+    "fatherId": "vasyl_liashenko",
+    "motherId": "",
+    "spouseIds": [
+      "hryhorii_hrynko"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Усне свідчення онуки — Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "ДАСО, Ф. 1188, оп. 1 / оп. 6 (Преображенська церква с. Великі Будки за 1887–1888 рр.)",
+    "link": "",
+    "notes": "Прапрабабуся Дмитра (V покоління). Донька Василя Ляшенка, дружина Григорія Михайловича Гринька, мати фронтовика Миколи Григоровича Гринька."
+  },
+  {
+    "id": "tymofii_rybalko",
+    "name": "Рибалко Тимофій",
+    "maidenName": "",
+    "birth": "~1890–1905",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський р-н",
+    "death": "після 1943 р.",
+    "deathPlace": "с. Великі Будки",
+    "status": "Документально знайдений у краєзнавчій енциклопедії Сумщини!",
+    "confidence": "Висока",
+    "generation": 5,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 4380,
+    "y": 435,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [
+      "oryshka_rybalko"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії; Електронна енциклопедія історії міст і сіл Сумщини СОІППО HistoryPedia (стаття «С. Великі Будки»).",
+    "archiveRef": "ДАСО, Ф. 974, оп. 1; Ф. Р-7720, оп. 13, спр. 157 (шлюби Великі Будки до 1926 р.)",
+    "link": "http://istoriya.soippo.edu.ua/index.php?title=C._Великі_Будки",
+    "notes": "Прапрадід Дмитра (V покоління), чоловік Оришки Григорівни, батько Катерини (08.12.1924), Ольги (1940) та Марини. Історичний факт із енциклопедії Сумщини: у 1941–1943 рр. Рибалко Тимофій очолював громадське господарство села Великі Будки для продовольчого виживання громади."
+  },
+  {
+    "id": "oryshka_rybalko",
+    "name": "Рибалко Оришка (Ірина) Григорівна",
+    "maidenName": "уточнюється",
+    "birth": "~1895–1905",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський повіт",
+    "death": "уточнюється",
+    "deathPlace": "с. Великі Будки",
+    "status": "Підтверджений прямий предок",
+    "confidence": "Висока",
+    "generation": 5,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 4650,
+    "y": 435,
+    "fatherId": "hryhorii_oryshka_father",
+    "motherId": "",
+    "spouseIds": [
+      "tymofii_rybalko"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення онуки — Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "ДАСО, Ф. 974 / Ф. 1188 (у православних метриках ім’я Оришка записувалося як Ірина)",
+    "link": "",
+    "notes": "Прапрабабуся Дмитра (V покоління). Донька Григорія, дружина Тимофія Рибалка, мати Катерини (1924), Ольги (1940) та Марини."
+  },
+  {
+    "id": "arch_berchenko_mariia",
+    "name": "Берченко Марія [Архів ДАСО]",
+    "maidenName": "Берченко",
+    "birth": "25.11.1922",
+    "birthPlace": "Недригайлівський р-н, Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (1937 р.)",
+    "confidence": "Архівна зачіпка",
+    "generation": 4,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 340,
+    "y": 725,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Журнал-алфавіт поновлених актових записів про народження по Недригайлівському р-ну за 1937 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 18, спр. 539, зап. № 14 (акт № 224 від 12.07.1937)",
+    "link": "https://commons.wikimedia.org/wiki/File:ДАСО_Р-7720-18-539_Алфавітний_журнал_РАЦС_про_народження_(поновлено)_Недригайлівський_район_(1937).pdf",
+    "notes": "Записана точно через «е» — Берченко Марія, нар. 25.11.1922 р. Поновлювала свідоцтво про народження 12.07.1937 у 14 років. Перевірити у бабусі Галини, чи була в їхньому роду тітка Марія 1922 р.н."
+  },
+  {
+    "id": "arch_shkrobot_feofan",
+    "name": "Шкробот Феофан [Архів ДАСО]",
+    "maidenName": "",
+    "birth": "23.10.~1917/1921 (в індексі описка 1937)",
+    "birthPlace": "Недригайлівський р-н (х. Шкроботи)",
+    "death": "",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (1937 р.)",
+    "confidence": "Імовірний брат / кузен Карпа",
+    "generation": 4,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 1200,
+    "y": 725,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Журнал-алфавіт поновлених актових записів про народження по Недригайлівському р-ну за 1937 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 18, спр. 539, зап. № 290 (акт № 160 від 11.06.1937)",
+    "link": "https://commons.wikimedia.org/wiki/File:ДАСО_Р-7720-18-539_Алфавітний_журнал_РАЦС_про_народження_(поновлено)_Недригайлівський_район_(1937).pdf",
+    "notes": "Поновлений акт про народження № 160 від 11.06.1937 р. Дуже сильний кандидат у рідні або двоюрідні старші брати прадіда Карпа Аврамовича Шкробота!"
+  },
+  {
+    "id": "arch_shkrobot_danylo",
+    "name": "Шкробот Данило Денисович [Архів ДАСО]",
+    "maidenName": "",
+    "birth": "~1910–1918",
+    "birthPlace": "Коровинська / Рубанська округа (х. Шкроботи)",
+    "death": "",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (шлюб 15.11.1936)",
+    "confidence": "Локальний рід Шкроботів",
+    "generation": 4,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 1430,
+    "y": 725,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Алфавітний журнал РАЦС про шлюб по Недригайлівському р-ну за 1936 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 18, спр. 420, зап. № 319, 1206, 1207 (акт № 27 від 15.11.1936, Коровинська с/р)",
+    "link": "https://commons.wikimedia.org/wiki/File:ДАСО_Р-7720-18-420_Алфавітний_журнал_РАЦС_про_шлюб_Недригайлівський_район_(1936).pdf",
+    "notes": "Одружився 15.11.1936 у Коровинській с/р із Дядченко Одаркою Вікторівною («Вихторовною»). Син Дениса Шкробота (можливого брата прапрадіда Аврама Шкробота)."
+  },
+  {
+    "id": "arch_bondarenko_yivha",
+    "name": "Бондаренко Ївга Панасівна [Архів ДАСО]",
+    "maidenName": "Шкробот",
+    "birth": "~1910–1916",
+    "birthPlace": "Недригайлівський р-н (х. Шкроботи)",
+    "death": "",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (шлюб 16.09.1934)",
+    "confidence": "Локальний рід Шкроботів",
+    "generation": 4,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 1660,
+    "y": 725,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Алфавітний журнал РАЦС про шлюб по Недригайлівському р-ну за 1934 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 18, спр. 211, зап. № 32, 33, 581 (акт № 15 від 16.09.1934)",
+    "link": "https://commons.wikimedia.org/wiki/File:ДАСО_Р-7720-18-211_Алфавітний_журнал_РАЦС_про_шлюб_Недригайлівський_район_(1934).pdf",
+    "notes": "Уроджена Шкробот Ївга Панасівна; 16.09.1934 вийшла заміж за Бондаренка Олексія Олександровича («Сан.»). Донька Панаса Шкробота."
+  },
+  {
+    "id": "karpo_shkrobot",
+    "name": "Шкробот Карпо Аврамович",
+    "maidenName": "",
+    "birth": "1923",
+    "birthPlace": "х. Шкроботи (1,5 км від с. Овеча, Рубанська с/р)",
+    "death": "червень 2004",
+    "deathPlace": "с. Овеча (похований на цвинтарі с. Овеча біля Рубанки)",
+    "status": "Документально підтверджений фронтовик (ЦАМО) + родинні дані",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 1960,
+    "y": 725,
+    "fatherId": "avram_shkrobot",
+    "motherId": "",
+    "spouseIds": [
+      "mariia_vasko"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [
+      "Учасник бойових дій (64-та мехбригада 7-го мехкорпусу)",
+      "Поранення на фронті (картотека ЦАМО, ящ. 117-08)",
+      "Штурм Будапешта, визволення Чехословаччини та війна з Японією (Хінган, 1945)"
+    ],
+    "militaryBio": "Рядовий 64-ї механізованої бригади (7-й мехкорпус). У військово-медичній картотеці поранень ЦАМО записаний як «Шкробот Карп Абрамович, 1923 р.н., Сумская обл., Лидогалевский [Недригайлівський] р-н, с. Овече» (шкаф Шкель – Шкуров Д, ящик 117-08). З серпня 1944 р. пройшов Яссько-Кишинівську операцію (Молдова), Румунію (Констанца), Болгарію, Югославію, штурм Будапешта в Угорщині та Чехословаччину, а влітку 1945 р. перекинутий через Монголію на японський фронт (хребет Великий Хінган) одночасно з іншим прадідом — Миколою Гриньком!",
+    "source": "Свідчення бабусі Надії; військово-медична картотека ЦАМО РФ (ящик 117-08); журнал бойових дій 64 мбр.",
+    "archiveRef": "Філія ЦАМО (військово-медичних документів), ящик 117-08; ДАСО Ф. Р-7720, оп. 10",
+    "link": "",
+    "notes": "Прадід Дмитра (IV покоління), син козака Аврама Шкробота. Примусово переселений радянською владою із родового хутора Шкроботи у сусіднє с. Овеча. Чоловік Марії Гаврилівни Васько."
+  },
+  {
+    "id": "mariia_vasko",
+    "name": "Шкробот Марія Гаврилівна",
+    "maidenName": "Васько",
+    "birth": "17.02.1921",
+    "birthPlace": "с. Хоружівка (вулиця поруч із родиною Ющенків)",
+    "death": "2009",
+    "deathPlace": "с. Овеча (похована поруч із чоловіком Карпом)",
+    "status": "Підтверджений прямий предок",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 2240,
+    "y": 725,
+    "fatherId": "havrylo_vasko",
+    "motherId": "",
+    "spouseIds": [
+      "karpo_shkrobot"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення невістки — Шкробот (Гринько) Надії Миколаївни (23.12.2026).",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 10 (книга народжень с. Хоружівка за лютий 1921 р.)",
+    "link": "https://daso.archives.gov.ua/wp-content/earchives/dracs3.php",
+    "notes": "Прабабуся Дмитра (IV покоління). Донька Гаврила Васька із с. Хоружівка, де в дитинстві й юності жила на одній вулиці поруч із Варварою та Андрієм Ющенками. Мати Володимира Карповича, Віри Карпівни (1948) та Надії Карпівни (1957)."
+  },
+  {
+    "id": "arch_lykhno_hanna",
+    "name": "Лихно Ганна Павлівна [Архів ДАСО]",
+    "maidenName": "Васько",
+    "birth": "~1912–1918",
+    "birthPlace": "с. Хоружівка, Недригайлівський р-н",
+    "death": "",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (шлюб 15.02.1936, Хоружівка)",
+    "confidence": "Імовірна кузина Марії Васько",
+    "generation": 4,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 2510,
+    "y": 725,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Алфавітний журнал РАЦС про шлюб по Недригайлівському р-ну за 1936 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 18, спр. 420, зап. № 118, 581, 582 (акт № 7 від 15.02.1936, Хоружівська с/р)",
+    "link": "https://commons.wikimedia.org/wiki/File:ДАСО_Р-7720-18-420_Алфавітний_журнал_РАЦС_про_шлюб_Недригайлівський_район_(1936).pdf",
+    "notes": "Уроджена Васько Ганна Павлівна із с. Хоружівка; 15.02.1936 вийшла заміж за Лихна Петра Кузьмича. Її батько Павло Васько — імовірний рідний брат прапрадіда Гаврила Васька."
+  },
+  {
+    "id": "viktor_hrynko_iv",
+    "name": "Гринько Віктор Григорович",
+    "maidenName": "",
+    "birth": "~1920–1935",
+    "birthPlace": "с. Великі Будки (біля Вовківців)",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 2860,
+    "y": 725,
+    "fatherId": "hryhorii_hrynko",
+    "motherId": "paraska_liashenko",
+    "spouseIds": [],
+    "siblingIds": [
+      "mykola_hrynko",
+      "ivan_hrynko_iv",
+      "tetiana_hrynko_iv",
+      "kateryna_hrynko_iv"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення племінниці — Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідний брат прадіда Миколи Григоровича Гринька, син Григорія Михайловича та Параски Василівни. Батько Леоніда та Надії."
+  },
+  {
+    "id": "ivan_hrynko_iv",
+    "name": "Гринько Іван Григорович",
+    "maidenName": "",
+    "birth": "~1920–1934",
+    "birthPlace": "с. Великі Будки (біля Вовківців)",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 3130,
+    "y": 725,
+    "fatherId": "hryhorii_hrynko",
+    "motherId": "paraska_liashenko",
+    "spouseIds": [],
+    "siblingIds": [
+      "mykola_hrynko",
+      "viktor_hrynko_iv",
+      "tetiana_hrynko_iv",
+      "kateryna_hrynko_iv"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідний брат прадіда Миколи Григоровича Гринька. Батько доньки Марії (1954 р.н.)."
+  },
+  {
+    "id": "tetiana_hrynko_iv",
+    "name": "Тетяна Григорівна (Гринько)",
+    "maidenName": "Гринько",
+    "birth": "~1925–1938",
+    "birthPlace": "с. Великі Будки (біля Вовківців)",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 3410,
+    "y": 725,
+    "fatherId": "hryhorii_hrynko",
+    "motherId": "paraska_liashenko",
+    "spouseIds": [],
+    "siblingIds": [
+      "mykola_hrynko",
+      "viktor_hrynko_iv",
+      "ivan_hrynko_iv",
+      "kateryna_hrynko_iv"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна сестра прадіда Миколи Григоровича Гринька. Мати трьох дітей: Івана (1956), Олексія (1960) та Ольги (1964)."
+  },
+  {
+    "id": "kateryna_hrynko_iv",
+    "name": "Катерина Григорівна (Гринько)",
+    "maidenName": "Гринько",
+    "birth": "~1922–1938",
+    "birthPlace": "с. Великі Будки (біля Вовківців)",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 3680,
+    "y": 725,
+    "fatherId": "hryhorii_hrynko",
+    "motherId": "paraska_liashenko",
+    "spouseIds": [],
+    "siblingIds": [
+      "mykola_hrynko",
+      "viktor_hrynko_iv",
+      "ivan_hrynko_iv",
+      "tetiana_hrynko_iv"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна сестра прадіда Миколи Григоровича Гринька, донька Григорія Михайловича та Параски Василівни."
+  },
+  {
+    "id": "mykola_hrynko",
+    "name": "Гринько Микола Григорович",
+    "maidenName": "",
+    "birth": "1924",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський р-н",
+    "death": "29.09.1973",
+    "deathPlace": "загинув під час аварії з кінською упряжжю",
+    "status": "Герой-фронтовик (повний архів нагородних листів ЦАМО)",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 3980,
+    "y": 725,
+    "fatherId": "hryhorii_hrynko",
+    "motherId": "paraska_liashenko",
+    "spouseIds": [
+      "kateryna_rybalko"
+    ],
+    "siblingIds": [
+      "viktor_hrynko_iv",
+      "ivan_hrynko_iv",
+      "tetiana_hrynko_iv",
+      "kateryna_hrynko_iv"
+    ],
+    "photo": "",
+    "awards": [
+      "★ Орден Слави III ступеня (14.05.1945 — бій під Кенігсбергом)",
+      "🎖 Медаль «За відвагу» № 1 (17.08.1944 — бої за м. Єлгава, Латвія)",
+      "🎖 Медаль «За відвагу» № 2 (15.10.1945 — пустелі Монголії та Великий Хінган)",
+      "🎖 Медаль «За взяття Кенігсберга» (09.06.1945)",
+      "🎖 Медаль «За перемогу над Німеччиною» (09.05.1945)",
+      "🎖 Медаль «За перемогу над Японією» (30.09.1945)"
+    ],
+    "militaryBio": "Призваний Роменським РВК 22.10.1943 р. З грудня 1943 р. — гвардії червоноармієць, заст. командира відділення кулеметної роти 2-го мсб 9-ї гвардійської мехбригади: у серпні 1944 р. в боях за м. Єлгава (Латвія) знищив 2 німецьких снайперів і відбив обхід із флангу (ще 4 солдатів), нагороджений першою медаллю «За відвагу» (наказ № 012/н від 17.08.1944). Далі переведений навідником станкового кулемета в 1187-й стрілецький Виборзький полк 358-ї Ленінградсько-Хінганської сд: 14.04.1945 у бою за н.п. Катрінхьофен (Земландський п-ів біля Кенігсберга) відбив контратаку (знищив до 20 солдатів), а в рукопашному траншейному бою знищив 4 і взяв у полон 10 німецьких солдатів — нагороджений Орденом Слави III ступеня (наказ № 069/н від 14.05.1945). Лікувався в евакогоспіталі ЕГ 2928 (виписаний у частину 25.06.1945), після чого в серпні 1945 р. пройшов через безводні степи Монголії та хребет Великий Хінган у війні з Японією (друга медаль «За відвагу», наказ № 023/н від 15.10.1945).",
+    "source": "Свідчення доньки Надії Миколаївни; розсекречені нагородні листи ЦАМО РФ.",
+    "archiveRef": "ЦАМО, Ф. 33, оп. 687572, спр. 211 та спр. 2340; оп. 686196, спр. 7766; ЕГ 2928 (ящ. 048-39); ДАСО Ф. Р-7720, оп. 13 (1924 р.)",
+    "link": "",
+    "notes": "Прадід Дмитра (IV покоління). Син Григорія Михайловича та Параски Василівни Гриньків, чоловік Катерини Тимофіївни Рибалко. Трагічно загинув 29.09.1973 під час аварії з кінською упряжжю."
+  },
+  {
+    "id": "kateryna_rybalko",
+    "name": "Гринько Катерина Тимофіївна",
+    "maidenName": "Рибалко",
+    "birth": "08.12.1924",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський р-н",
+    "death": "10.04.2004",
+    "deathPlace": "Сумська обл.",
+    "status": "Підтверджений прямий предок",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 4290,
+    "y": 725,
+    "fatherId": "tymofii_rybalko",
+    "motherId": "oryshka_rybalko",
+    "spouseIds": [
+      "mykola_hrynko"
+    ],
+    "siblingIds": [
+      "olha_poluliakh",
+      "maryna_rybalko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Усне свідчення доньки — Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 13 (книга народжень с. Великі Будки за грудень 1924 р.)",
+    "link": "https://daso.archives.gov.ua/wp-content/earchives/dracs3.php",
+    "notes": "Прабабуся Дмитра (IV покоління). Донька Тимофія та Оришки Григорівни Рибалків, дружина фронтовика Миколи Григоровича Гринька. Мати Надії (1949), Івана (1950–1968) та Галини (1952–2004)."
+  },
+  {
+    "id": "olha_poluliakh",
+    "name": "Полулях Ольга Тимофіївна",
+    "maidenName": "Рибалко",
+    "birth": "1940",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський р-н",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 4610,
+    "y": 725,
+    "fatherId": "tymofii_rybalko",
+    "motherId": "oryshka_rybalko",
+    "spouseIds": [],
+    "siblingIds": [
+      "kateryna_rybalko",
+      "maryna_rybalko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026).",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 13 (книга народжень с. Великі Будки за 1940 р.)",
+    "link": "",
+    "notes": "Молодша сестра прабабусі Катерини Тимофіївни Рибалко, донька Тимофія та Оришки Рибалків. У шлюбі — Полулях."
+  },
+  {
+    "id": "maryna_rybalko",
+    "name": "Марина Тимофіївна (Рибалко)",
+    "maidenName": "Рибалко",
+    "birth": "~1926–1938",
+    "birthPlace": "с. Великі Будки (біля Вовківців)",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 4,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 4880,
+    "y": 725,
+    "fatherId": "tymofii_rybalko",
+    "motherId": "oryshka_rybalko",
+    "spouseIds": [],
+    "siblingIds": [
+      "kateryna_rybalko",
+      "olha_poluliakh"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна сестра прабабусі Катерини Тимофіївни та Ольги Тимофіївни Полулях."
+  },
+  {
+    "id": "nina_berchenko",
+    "name": "Ніна (сестра бабусі Галини)",
+    "maidenName": "Берченко",
+    "birth": "~1935–1955",
+    "birthPlace": "уточнюється",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "paternal",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 340,
+    "y": 1025,
+    "fatherId": "pradid_berchenko_v",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "lida_berchenko",
+      "vasyl_berchenko_twin",
+      "halyna_grandma"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення родини (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна сестра бабусі Галини, Василя Берченка (брата-двійні) та Лідії."
+  },
+  {
+    "id": "lida_berchenko",
+    "name": "Лідія («Ліда», сестра бабусі Галини)",
+    "maidenName": "Берченко",
+    "birth": "~1935–1955",
+    "birthPlace": "уточнюється",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "paternal",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 570,
+    "y": 1025,
+    "fatherId": "pradid_berchenko_v",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "nina_berchenko",
+      "vasyl_berchenko_twin",
+      "halyna_grandma"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення родини (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна сестра бабусі Галини, її брата-двійні Василя Берченка та Ніни."
+  },
+  {
+    "id": "vasyl_berchenko_twin",
+    "name": "Берченко Василь (брат-двійня Галини)",
+    "maidenName": "",
+    "birth": "в один день із бабусею Галиною",
+    "birthPlace": "уточнюється у бабусі Галини",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Ключовий носій родового прізвища Берченко!",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "paternal",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 800,
+    "y": 1025,
+    "fatherId": "pradid_berchenko_v",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "halyna_grandma",
+      "nina_berchenko",
+      "lida_berchenko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії та Дмитра Берченка (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідний брат-двійня бабусі Галини (народилися в один день!). Батько доньки Зої Василівни Берченко. Підтверджує, що родове дівоче прізвище бабусі Галини та її сиблінгів — саме Берченко!"
+  },
+  {
+    "id": "halyna_grandma",
+    "name": "Галина (бабуся по батькові, жива)",
+    "maidenName": "Берченко",
+    "birth": "~1938–1954 (двійня з братом Василем)",
+    "birthPlace": "уточнюється під час розмови з Галиною",
+    "death": "",
+    "deathPlace": "",
+    "status": "Нині жива бабуся — головне джерело по Берченках і Сухових!",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "paternal",
+    "isDirectAncestor": true,
+    "isLiving": true,
+    "x": 1030,
+    "y": 1025,
+    "fatherId": "pradid_berchenko_v",
+    "motherId": "",
+    "spouseIds": [
+      "vasyl_sukhov"
+    ],
+    "siblingIds": [
+      "vasyl_berchenko_twin",
+      "nina_berchenko",
+      "lida_berchenko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Бабуся Дмитра по батькові (нині жива). Має брата-двійню Василя Берченка та сестер Ніну й Ліду. Певний час проживала з чоловіком Василем Суховим у Казахстані (де народилася донька Лариса). За спільним рішенням із чоловіком сина Олега (1975) записали на прізвище Берченко, а сина Олексія — на прізвище Сухов."
+  },
+  {
+    "id": "vasyl_sukhov",
+    "name": "Сухов Василь (дід по батькові)",
+    "maidenName": "",
+    "birth": "~1935–1952",
+    "birthPlace": "уточнюється (напис на пам’ятнику в Ромнах)",
+    "death": "~1998–2002",
+    "deathPlace": "м. Ромни (Центральне кладовище, поруч із сином Олегом)",
+    "status": "Підтверджений прямий предок (розкрито секрет прізвищ!)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "paternal",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 1270,
+    "y": 1025,
+    "fatherId": "pradid_sukhov_v",
+    "motherId": "",
+    "spouseIds": [
+      "halyna_grandma"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення Дмитра Берченка та бабусі Надії (23.12.2026); поховання на Центральному кладовищі м. Ромни.",
+    "archiveRef": "ДРАЦС м. Ромни (~1998–2002, актовий запис про смерть)",
+    "link": "",
+    "notes": "Рідний дід Дмитра по батькові, чоловік бабусі Галини (Берченко), батько Олега Васильовича Берченка (1975–~2008), Олексія Васильовича Сухова та Лариси Антонович. Похований поруч із сином Олегом між вул. Дудіна та вул. Всіхсвятською у м. Ромни."
+  },
+  {
+    "id": "oleksii_kryvonos",
+    "name": "Кривонос Олексій",
+    "maidenName": "",
+    "birth": "~1945–1950",
+    "birthPlace": "Сумська обл.",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Логічна реконструкція (з по батькові дітей Олексійович/Олексіївна)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 1520,
+    "y": 1025,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [
+      "vira_kryvonos"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (по батькові дітей Віри Карпівни).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Чоловік Віри Карпівни Кривонос (Шкробот), батько Тетяни Олексіївни (1973–1989) та Віктора Олексійовича (1981)."
+  },
+  {
+    "id": "vira_kryvonos",
+    "name": "Кривонос Віра Карпівна",
+    "maidenName": "Шкробот",
+    "birth": "02.05.1948",
+    "birthPlace": "х. Шкроботи / с. Овеча, Недригайлівський р-н",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Родинні дані (точна дата від бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 1740,
+    "y": 1025,
+    "fatherId": "karpo_shkrobot",
+    "motherId": "mariia_vasko",
+    "spouseIds": [
+      "oleksii_kryvonos"
+    ],
+    "siblingIds": [
+      "volodymyr_shkrobot",
+      "nadiia_karpivna"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026).",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 10 (травень 1948 р. — останній рік оцифрованого фонду ДАСО!)",
+    "link": "",
+    "notes": "Рідна сестра діда Володимира Карповича Шкробота, донька Карпа Аврамовича та Марії Гаврилівни. Мати Тетяни (1973–1989) та Віктора (28.09.1981)."
+  },
+  {
+    "id": "nadiia_karpivna",
+    "name": "Надія Карпівна (Шкробот)",
+    "maidenName": "Шкробот",
+    "birth": "1957",
+    "birthPlace": "х. Шкроботи / с. Овеча, Недригайлівський р-н",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 1960,
+    "y": 1025,
+    "fatherId": "karpo_shkrobot",
+    "motherId": "mariia_vasko",
+    "spouseIds": [],
+    "siblingIds": [
+      "volodymyr_shkrobot",
+      "vira_kryvonos"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Молодша рідна сестра діда Володимира Карповича та Віри Карпівни, донька Карпа Аврамовича та Марії Гаврилівни Шкроботів."
+  },
+  {
+    "id": "volodymyr_shkrobot",
+    "name": "Шкробот Володимир Карпович",
+    "maidenName": "",
+    "birth": "~1945–1952",
+    "birthPlace": "х. Шкроботи / с. Овеча, Недригайлівський р-н",
+    "death": "похований біля с. Дігтярівка",
+    "deathPlace": "цвинтар між с. Гай і с. Дігтярівка (біля с. Коровинці)",
+    "status": "Підтверджений прямий предок (зафіксований в ЄДР)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 2190,
+    "y": 1025,
+    "fatherId": "karpo_shkrobot",
+    "motherId": "mariia_vasko",
+    "spouseIds": [
+      "nadiia_shkrobot"
+    ],
+    "siblingIds": [
+      "vira_kryvonos",
+      "nadiia_karpivna"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення; запис ЄДР України (Vkursi); локація поховання біля с. Дігтярівка.",
+    "archiveRef": "ЄДР України (executives/sh/2071)",
+    "link": "https://vkursi.pro/executives/sh/2071",
+    "notes": "Рідний дід Дмитра по матері, син Карпа Аврамовича та Марії Гаврилівни Шкроботів. Познайомився з дружиною Надією Миколаївною Гринько у м. Ромни. Після смерті батьків переїхав із с. Овеча у с. Дігтярівка біля Коровинців."
+  },
+  {
+    "id": "nadiia_shkrobot",
+    "name": "Шкробот Надія Миколаївна (жива)",
+    "maidenName": "Гринько",
+    "birth": "06.02.1949",
+    "birthPlace": "с. Великі Будки (біля с. Вовківці), Роменський р-н",
+    "death": "",
+    "deathPlace": "",
+    "status": "Жива бабуся — головна хранителька родоводу материнської лінії!",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": true,
+    "isLiving": true,
+    "x": 2430,
+    "y": 1025,
+    "fatherId": "mykola_hrynko",
+    "motherId": "kateryna_rybalko",
+    "spouseIds": [
+      "volodymyr_shkrobot"
+    ],
+    "siblingIds": [
+      "ivan_hrynko_iii",
+      "halyna_serhiienko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Особисте інтерв’ю 23.12.2026.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Бабуся Дмитра по материнській лінії (нині жива). Уродженка с. Великі Будки біля Вовківців, донька фронтовика Миколи Григоровича Гринька та Катерини Тимофіївни Рибалко. Завдяки її пам’яті дерево роду розбудоване до середини XIX століття."
+  },
+  {
+    "id": "ivan_hrynko_iii",
+    "name": "Гринько Іван Миколайович",
+    "maidenName": "",
+    "birth": "06.10.1950",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський р-н",
+    "death": "18.10.1968",
+    "deathPlace": "загинув у віці 18 років",
+    "status": "Родинні дані (точні дати від бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 2670,
+    "y": 1025,
+    "fatherId": "mykola_hrynko",
+    "motherId": "kateryna_rybalko",
+    "spouseIds": [],
+    "siblingIds": [
+      "nadiia_shkrobot",
+      "halyna_serhiienko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення сестри — Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідний брат бабусі Надії Миколаївни, син Миколи Григоровича та Катерини Тимофіївни Гриньків. Трагічно загинув через 12 днів після свого 18-річчя (18.10.1968)."
+  },
+  {
+    "id": "halyna_serhiienko",
+    "name": "Сергієнко Галина Миколаївна",
+    "maidenName": "Гринько",
+    "birth": "07.11.1952",
+    "birthPlace": "с. Великі Будки (біля Вовківців), Роменський р-н",
+    "death": "06.11.2004",
+    "deathPlace": "Сумська обл.",
+    "status": "Родинні дані (точні дати від бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 2900,
+    "y": 1025,
+    "fatherId": "mykola_hrynko",
+    "motherId": "kateryna_rybalko",
+    "spouseIds": [],
+    "siblingIds": [
+      "nadiia_shkrobot",
+      "ivan_hrynko_iii"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення сестри — Надії Миколаївни Шкробот (Гринько).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Молодша рідна сестра бабусі Надії Миколаївни. Померла за день до свого 52-річчя (06.11.2004). Мати доньки Жанни, бабуся Юлії."
+  },
+  {
+    "id": "leonid_hrynko",
+    "name": "Гринько Леонід Вікторович",
+    "maidenName": "",
+    "birth": "~1948–1962",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3180,
+    "y": 1025,
+    "fatherId": "viktor_hrynko_iv",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "nadiia_viktorivna"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Син Віктора Григоровича Гринька (двоюрідний брат бабусі Надії). Батько Наталії («Наташі») та Олександра («Саші»)."
+  },
+  {
+    "id": "nadiia_viktorivna",
+    "name": "Надія Вікторівна (Гринько)",
+    "maidenName": "Гринько",
+    "birth": "~1950–1965",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3410,
+    "y": 1025,
+    "fatherId": "viktor_hrynko_iv",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "leonid_hrynko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Віктора Григоровича Гринька, сестра Леоніда Вікторовича, двоюрідна сестра бабусі Надії."
+  },
+  {
+    "id": "mariia_ivanivna_1954",
+    "name": "Марія Іванівна (Гринько)",
+    "maidenName": "Гринько",
+    "birth": "1954",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3650,
+    "y": 1025,
+    "fatherId": "ivan_hrynko_iv",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Івана Григоровича Гринька (1954 р.н.), двоюрідна сестра бабусі Надії."
+  },
+  {
+    "id": "ivan_tetianyn_1956",
+    "name": "Іван (син Тетяни Григорівни)",
+    "maidenName": "",
+    "birth": "1956",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3900,
+    "y": 1025,
+    "fatherId": "",
+    "motherId": "tetiana_hrynko_iv",
+    "spouseIds": [],
+    "siblingIds": [
+      "oleksii_tetianyn_1960",
+      "olha_tetianyna_1964"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Старший син Тетяни Григорівни (у дівоцтві Гринько), двоюрідний брат бабусі Надії."
+  },
+  {
+    "id": "oleksii_tetianyn_1960",
+    "name": "Олексій (син Тетяни Григорівни)",
+    "maidenName": "",
+    "birth": "1960",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 4130,
+    "y": 1025,
+    "fatherId": "",
+    "motherId": "tetiana_hrynko_iv",
+    "spouseIds": [],
+    "siblingIds": [
+      "ivan_tetianyn_1956",
+      "olha_tetianyna_1964"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Середній син Тетяни Григорівни (у дівоцтві Гринько), двоюрідний брат бабусі Надії."
+  },
+  {
+    "id": "olha_tetianyna_1964",
+    "name": "Ольга (донька Тетяни Григорівни)",
+    "maidenName": "",
+    "birth": "1964",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 3,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 4370,
+    "y": 1025,
+    "fatherId": "",
+    "motherId": "tetiana_hrynko_iv",
+    "spouseIds": [],
+    "siblingIds": [
+      "ivan_tetianyn_1956",
+      "oleksii_tetianyn_1960"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Тетяни Григорівни (у дівоцтві Гринько, 1964 р.н.), мати доньок Павліни та Тетяни."
+  },
+  {
+    "id": "zoia_berchenko",
+    "name": "Берченко Зоя Василівна",
+    "maidenName": "Берченко",
+    "birth": "уточнюється",
+    "birthPlace": "Сумська обл. / м. Ромни",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (має сторінку у Facebook)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "paternal",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 650,
+    "y": 1320,
+    "fatherId": "vasyl_berchenko_twin",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення родини (23.12.2026). Примітка: однофамілицю ФОП Берченко Зою Іванівну перевірено і відсіяно за по батькові.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Василя Берченка (рідного брата-двійні бабусі Галини), двоюрідна сестра батька Олега Васильовича Берченка."
+  },
+  {
+    "id": "larysa_antonovych",
+    "name": "Антонович Лариса Василівна",
+    "maidenName": "Сухова / Берченко",
+    "birth": "~1960–1974",
+    "birthPlace": "Казахстан (Казахська РСР)",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "paternal",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 890,
+    "y": 1320,
+    "fatherId": "vasyl_sukhov",
+    "motherId": "halyna_grandma",
+    "spouseIds": [],
+    "siblingIds": [
+      "oleksii_sukhov",
+      "oleh_berchenko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна сестра батька Олега Берченка та дядька Олексія Сухова. Народилася під час проживання батьків Василя і Галини у Казахстані."
+  },
+  {
+    "id": "oleksii_sukhov",
+    "name": "Сухов Олексій Васильович",
+    "maidenName": "",
+    "birth": "~1965–1978",
+    "birthPlace": "житель м. Ромни, Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Документально підтверджений у реєстрі НАЗК (м. Ромни)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "paternal",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 1130,
+    "y": 1320,
+    "fatherId": "vasyl_sukhov",
+    "motherId": "halyna_grandma",
+    "spouseIds": [],
+    "siblingIds": [
+      "oleh_berchenko",
+      "larysa_antonovych"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення; Єдиний державний реєстр декларацій НАЗК (м. Ромни).",
+    "archiveRef": "НАЗК #51e17e45-107e-4251-b6d5-42e02298c795",
+    "link": "https://public.nazk.gov.ua/documents/51e17e45-107e-4251-b6d5-42e02298c795",
+    "notes": "Рідний брат батька Олега Васильовича Берченка від тих самих батьків (Василя Сухова та Галини Берченко) — записаний на батькове прізвище Сухов."
+  },
+  {
+    "id": "tetiana_kryvonos",
+    "name": "Кривонос Тетяна Олексіївна",
+    "maidenName": "",
+    "birth": "березень 1973",
+    "birthPlace": "Сумська обл.",
+    "death": "1989",
+    "deathPlace": "трагічно загинула (втопилася) у 16 років",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 1520,
+    "y": 1320,
+    "fatherId": "oleksii_kryvonos",
+    "motherId": "vira_kryvonos",
+    "spouseIds": [],
+    "siblingIds": [
+      "viktor_kryvonos"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Старша донька Віри Карпівни Кривонос (Шкробот) та Олексія Кривоноса, двоюрідна сестра Ганни Володимирівни. Трагічно загинула у 1989 році."
+  },
+  {
+    "id": "viktor_kryvonos",
+    "name": "Кривонос Віктор Олексійович",
+    "maidenName": "",
+    "birth": "28.09.1981",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (точна дата від бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 1750,
+    "y": 1320,
+    "fatherId": "oleksii_kryvonos",
+    "motherId": "vira_kryvonos",
+    "spouseIds": [],
+    "siblingIds": [
+      "tetiana_kryvonos"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії та Дмитра Берченка.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Син Віри Карпівни Кривонос (Шкробот), рідний двоюрідний брат матері Ганни Володимирівни."
+  },
+  {
+    "id": "oleh_berchenko",
+    "name": "Берченко Олег Васильович",
+    "maidenName": "",
+    "birth": "25.02.1975",
+    "birthPlace": "м. Ромни, Сумська обл.",
+    "death": "~2008",
+    "deathPlace": "м. Ромни (Центральне кладовище, поруч із батьком Василем)",
+    "status": "Підтверджений прямий предок (батько)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "paternal",
+    "isDirectAncestor": true,
+    "isLiving": false,
+    "x": 2010,
+    "y": 1320,
+    "fatherId": "vasyl_sukhov",
+    "motherId": "halyna_grandma",
+    "spouseIds": [
+      "hanna_berchenko"
+    ],
+    "siblingIds": [
+      "oleksii_sukhov",
+      "larysa_antonovych"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення; свідоцтво про народження Дмитра (1995); локація поховання на Центральному кладовищі м. Ромни.",
+    "archiveRef": "ДРАЦС м. Ромни (25.02.1975; смерть ~2008)",
+    "link": "",
+    "notes": "Батько Дмитра Олеговича Берченка. Син Василя Сухова та Галини (у дівоцтві Берченко); за рішенням батьків отримав родове прізвище матері — Берченко. Похований поруч із батьком Василем на Центральному кладовищі м. Ромни."
+  },
+  {
+    "id": "hanna_berchenko",
+    "name": "Берченко Ганна Володимирівна",
+    "maidenName": "Шкробот",
+    "birth": "~1970–1976",
+    "birthPlace": "Роменський край, Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Підтверджений прямий предок (мати)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": true,
+    "isLiving": true,
+    "x": 2260,
+    "y": 1320,
+    "fatherId": "volodymyr_shkrobot",
+    "motherId": "nadiia_shkrobot",
+    "spouseIds": [
+      "oleh_berchenko"
+    ],
+    "siblingIds": [
+      "olena_mykolenko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення; свідоцтво про народження Дмитра (1995).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Мати Дмитра Олеговича Берченка, донька Володимира Карповича Шкробота та Надії Миколаївни Гринько."
+  },
+  {
+    "id": "olena_mykolenko",
+    "name": "Миколенко Олена Володимирівна",
+    "maidenName": "Шкробот",
+    "birth": "уточнюється",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 2510,
+    "y": 1320,
+    "fatherId": "volodymyr_shkrobot",
+    "motherId": "nadiia_shkrobot",
+    "spouseIds": [
+      "yurii_mykolenko"
+    ],
+    "siblingIds": [
+      "hanna_berchenko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна сестра матері Ганни Володимирівни, донька Володимира Карповича та Надії Миколаївни Шкроботів. Мати Євгенії Юріївни Міщенко."
+  },
+  {
+    "id": "yurii_mykolenko",
+    "name": "Миколенко Юрій",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Логічна реконструкція (з по батькові доньки Юріївна)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 2730,
+    "y": 1320,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [
+      "olena_mykolenko"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Чоловік тітки Олени Володимирівни Миколенко (Шкробот), батько Євгенії Юріївни Міщенко."
+  },
+  {
+    "id": "zhanna_serhiienko_d",
+    "name": "Жанна (донька Галини Сергієнко)",
+    "maidenName": "Сергієнко",
+    "birth": "уточнюється",
+    "birthPlace": "Сумська обл.",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 2960,
+    "y": 1320,
+    "fatherId": "",
+    "motherId": "halyna_serhiienko",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення Дмитра Берченка та бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Галини Миколаївни Сергієнко (Гринько, 1952–2004), племінниця бабусі Надії, двоюрідна сестра матері Ганни. Мати Юлії."
+  },
+  {
+    "id": "nataliia_leonidivna",
+    "name": "Наталія («Наташа») Леонідівна",
+    "maidenName": "Гринько",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3320,
+    "y": 1320,
+    "fatherId": "leonid_hrynko",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "oleksandr_leonidovych"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Леоніда Вікторовича Гринька, онука Віктора Григоровича Гринька. Мати доньок Уляни та Юлії."
+  },
+  {
+    "id": "oleksandr_leonidovych",
+    "name": "Гринько Олександр («Саша») Леонідович",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3780,
+    "y": 1320,
+    "fatherId": "leonid_hrynko",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "nataliia_leonidivna"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії (23.12.2026).",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Син Леоніда Вікторовича Гринька, онук Віктора Григоровича Гринька. Батько двох синів: Віктора та Дмитра («Діми»)."
+  },
+  {
+    "id": "pavlina_olhyna",
+    "name": "Павліна (донька Ольги)",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 4260,
+    "y": 1320,
+    "fatherId": "",
+    "motherId": "olha_tetianyna_1964",
+    "spouseIds": [],
+    "siblingIds": [
+      "tetiana_olhyna"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Ольги (1964 р.н.), онука Тетяни Григорівни (у дівоцтві Гринько)."
+  },
+  {
+    "id": "tetiana_olhyna",
+    "name": "Тетяна («Таня», донька Ольги)",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 2,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 4490,
+    "y": 1320,
+    "fatherId": "",
+    "motherId": "olha_tetianyna_1964",
+    "spouseIds": [],
+    "siblingIds": [
+      "pavlina_olhyna"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Молодша донька Ольги (1964 р.н.), онука Тетяни Григорівни (у дівоцтві Гринько)."
+  },
+  {
+    "id": "dmytro",
+    "name": "Берченко Дмитро Олегович",
+    "maidenName": "",
+    "birth": "17.10.1995",
+    "birthPlace": "м. Ромни, Сумська область, Україна",
+    "death": "",
+    "deathPlace": "",
+    "status": "Опорна особа дослідження (Покоління I)",
+    "confidence": "Висока",
+    "generation": 1,
+    "branch": "root",
+    "isDirectAncestor": true,
+    "isLiving": true,
+    "x": 2135,
+    "y": 1585,
+    "fatherId": "oleh_berchenko",
+    "motherId": "hanna_berchenko",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідоцтво про народження ДРАЦС м. Ромни (1995 р.); ініціатор та дослідник родоводу.",
+    "archiveRef": "ДРАЦС м. Ромни (17.10.1995)",
+    "link": "",
+    "notes": "Опорна особа генеалогічного дерева. Поєднує 7 документально локалізованих родів Лівобережної України (Гетьманщини — Лубенського полку / Роменського повіту): Берченків, Сухових, Шкроботів, Васьків, Гриньків, Рибалків та Ляшенків."
+  },
+  {
+    "id": "yevheniia_mishchenko",
+    "name": "Міщенко Євгенія Юріївна",
+    "maidenName": "Миколенко",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані",
+    "confidence": "Висока",
+    "generation": 1,
+    "branch": "shkrobot_vasko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 2620,
+    "y": 1585,
+    "fatherId": "yurii_mykolenko",
+    "motherId": "olena_mykolenko",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Рідна двоюрідна сестра Дмитра Олеговича Берченка по материнській лінії, донька Олени Володимирівни та Юрія Миколенків."
+  },
+  {
+    "id": "yuliia_zhannyna",
+    "name": "Юлія (донька Жанни)",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані",
+    "confidence": "Висока",
+    "generation": 1,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 2960,
+    "y": 1585,
+    "fatherId": "",
+    "motherId": "zhanna_serhiienko_d",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Родинні свідчення.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Жанни, онука Галини Миколаївни Сергієнко (Гринько), троюрідна сестра Дмитра."
+  },
+  {
+    "id": "uliana_nataliina",
+    "name": "Уляна (донька Наталії)",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 1,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3210,
+    "y": 1585,
+    "fatherId": "",
+    "motherId": "nataliia_leonidivna",
+    "spouseIds": [],
+    "siblingIds": [
+      "yuliia_nataliina"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Наталії Леонідівни, правнучка Віктора Григоровича Гринька."
+  },
+  {
+    "id": "yuliia_nataliina",
+    "name": "Юлія (донька Наталії)",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 1,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3430,
+    "y": 1585,
+    "fatherId": "",
+    "motherId": "nataliia_leonidivna",
+    "spouseIds": [],
+    "siblingIds": [
+      "uliana_nataliina"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Донька Наталії Леонідівни, правнучка Віктора Григоровича Гринька."
+  },
+  {
+    "id": "viktor_oleksandrovych",
+    "name": "Гринько Віктор Олександрович",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 1,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3670,
+    "y": 1585,
+    "fatherId": "oleksandr_leonidovych",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "dmytro_oleksandrovych"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Син Олександра Леонідовича Гринька, правнук Віктора Григоровича Гринька."
+  },
+  {
+    "id": "dmytro_oleksandrovych",
+    "name": "Гринько Дмитро («Діма») Олександрович",
+    "maidenName": "",
+    "birth": "уточнюється",
+    "birthPlace": "",
+    "death": "",
+    "deathPlace": "",
+    "status": "Родинні дані (свідчення бабусі Надії)",
+    "confidence": "Висока",
+    "generation": 1,
+    "branch": "hrynko_rybalko",
+    "isDirectAncestor": false,
+    "isLiving": true,
+    "x": 3900,
+    "y": 1585,
+    "fatherId": "oleksandr_leonidovych",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [
+      "viktor_oleksandrovych"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Свідчення бабусі Надії.",
+    "archiveRef": "",
+    "link": "",
+    "notes": "Син Олександра Леонідовича Гринька, правнук Віктора Григоровича Гринька."
+  },
+  {
+    "id": "arch_demyd_shkrobot",
+    "name": "Шкробот Демид [Архів ДАСО]",
+    "maidenName": "",
+    "birth": "~1865–1885",
+    "birthPlace": "х. Курячий Брід / Коровинська вол., Роменський пов.",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Архівна знахідка ДАСО (з по батькові Михайла Демидовича, 1924 р.)",
+    "confidence": "Сусідня гілка роду Шкроботів",
+    "generation": 6,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 1690,
+    "y": 165,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Книга реєстрації актів про народження Коровинської сільради за 1924 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 10, спр. 67 (1924 р.)",
+    "link": "",
+    "notes": "Батько Михайла Демидовича Шкробота із сусіднього з Рубанкою та х. Шкроботи хутора Курячий Брід Коровинської сільради. Імовірний родич (брат або кузен у старшому коліні) козаків х. Шкроботи."
+  },
+  {
+    "id": "arch_mykhailo_dem_shkrobot",
+    "name": "Шкробот Михайло Демидович [Архів ДАСО]",
+    "maidenName": "",
+    "birth": "~1890–1904",
+    "birthPlace": "х. Курячий Брід, Коровинська с/р, Недригайлівський р-н",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (1924 р.)",
+    "confidence": "Сусідня гілка роду Шкроботів",
+    "generation": 5,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 1690,
+    "y": 435,
+    "fatherId": "arch_demyd_shkrobot",
+    "motherId": "",
+    "spouseIds": [],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Книга реєстрації актів про народження с. Коровинці та хуторів за 1924 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 10, спр. 67 (1924 р.)",
+    "link": "",
+    "notes": "Зафіксований у книзі народжень Коровинської сільради за 1924 рік як житель х. Курячий Брід (поруч із Рубанкою та х. Шкроботи). Син Демида Шкробота."
+  },
+  {
+    "id": "arch_palazhka_rybalko",
+    "name": "Скрипаль Палажка [Архів ДАСО]",
+    "maidenName": "Рибалко",
+    "birth": "02.10.1898",
+    "birthPlace": "с. Великі Будки, Засульський р-н, Роменська округа",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (шлюб № 3 від 16.02.1926)",
+    "confidence": "Імовірна сестра прапрадіда Тимофія Рибалка",
+    "generation": 5,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 4910,
+    "y": 435,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [
+      "arch_viktor_skrypal"
+    ],
+    "siblingIds": [
+      "tymofii_rybalko"
+    ],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Книга реєстрації актів про шлюб Велико-Будянської сільради Засульського р-ну за 1926 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 13, спр. 157, арк. 26 (акт № 3 від 16.02.1926; звідка Зас. РВК ч. 225, 226)",
+    "link": "",
+    "notes": "Уродженка наших с. Великі Будки (нар. 02.10.1898). 16 лютого 1926 р. у Велико-Будянській сільраді вийшла заміж за Скрипаля Віктора Кириловича (07.10.1907 р.н., х. Рогинцівський). За роком народження належить до покоління прапрадіда Тимофія Рибалка (~1890–1905) і є його ймовірною рідною або двоюрідною сестрою. Перевірка метричної книги Преображенської церкви с. Великі Будки за 02.10.1898 покаже імена її батьків!"
+  },
+  {
+    "id": "arch_viktor_skrypal",
+    "name": "Скрипаль Віктор Кирилович [Архів ДАСО]",
+    "maidenName": "",
+    "birth": "07.10.1907",
+    "birthPlace": "х. Рогинцівський, Засульський р-н, Роменська округа",
+    "death": "уточнюється",
+    "deathPlace": "",
+    "status": "Документальний скан ДАСО (шлюб № 3 від 16.02.1926)",
+    "confidence": "Чоловік Палажки Рибалко",
+    "generation": 5,
+    "branch": "archive",
+    "isDirectAncestor": false,
+    "isLiving": false,
+    "x": 5160,
+    "y": 435,
+    "fatherId": "",
+    "motherId": "",
+    "spouseIds": [
+      "arch_palazhka_rybalko"
+    ],
+    "siblingIds": [],
+    "photo": "",
+    "awards": [],
+    "militaryBio": "",
+    "source": "Книга реєстрації актів про шлюб Велико-Будянської сільради Засульського р-ну за 1926 р.",
+    "archiveRef": "ДАСО, Ф. Р-7720, оп. 13, спр. 157, арк. 26 (акт № 3 від 16.02.1926)",
+    "link": "",
+    "notes": "Житель х. Рогинцівський Засульського р-ну (біля Великих Будок та Вовківців), хлібороб. 16.02.1926 одружився з Палажкою Рибалко (02.10.1898 р.н.) із с. Великі Будки. За два тижні до того у Вовківській с/р (акт № 2 від 01.02.1926) одружився його імовірний брат Іван Кирилович Скрипаль."
+  }
+];
+/* === RODOVID_DATA_END === */
+  </script>
+
+  <script>
+    const STORAGE_KEY = 'rodovid_berchenko_shkrobot_hrynko_v4_html';
+    const CANVAS_W = 5600;
+    const CANVAS_H = 1760;
+    const GEN_Y = { 6: 165, 5: 435, 4: 725, 3: 1025, 2: 1320, 1: 1585 };
+
+    const BRANCH_META = {
+      root:           { label: 'Опорна гілка', color: '#e5a93c' },
+      paternal:       { label: 'Батьківська лінія (Берченки / Сухови)', color: '#5694db' },
+      shkrobot_vasko: { label: 'Гілка Шкроботів та Васьків', color: '#52b788' },
+      hrynko_rybalko: { label: 'Гілка Гриньків, Рибалків, Ляшенків', color: '#e07a5f' },
+      archive:        { label: 'Архівні знахідки ДАСО (1924–1937)', color: '#b388eb' }
+    };
+
+    // Load people: merge any saved browser edits with new entries from RODOVID_INITIAL_PEOPLE
+    let people = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed) ? parsed : parsed?.people;
+          if (Array.isArray(list) && list.length >= window.RODOVID_INITIAL_PEOPLE.length) {
+            return list;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(window.RODOVID_INITIAL_PEOPLE));
+    })();
+
+    function persistLocal() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(people)); } catch (e) {}
+    }
+
+    let expandedId = null;
+    let hoveredId = null;
+    let activeFilter = 'all';
+    let dragNodeMode = false;
+
+    let transform = { x: 0, y: 0, scale: 0.42 };
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+    let draggingNodeId = null;
+    let hasDragged = false;
+
+    const viewportEl = document.getElementById('viewport');
+    const stageEl = document.getElementById('stage');
+    const svgEl = document.getElementById('treeSvg');
+    const nodesEl = document.getElementById('nodesContainer');
+
+    stageEl.style.width = CANVAS_W + 'px';
+    stageEl.style.height = CANVAS_H + 'px';
+    svgEl.setAttribute('width', CANVAS_W);
+    svgEl.setAttribute('height', CANVAS_H);
+    svgEl.setAttribute('viewBox', `0 0 ${CANVAS_W} ${CANVAS_H}`);
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getInitials(name) {
+      if (!name) return '?';
+      const cleaned = name.replace(/\[.*?\]|\(.*?\)|«.*?»/g, '').trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (!parts.length) return '?';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function createBezier(x1, y1, x2, y2) {
+      const midY = (y1 + y2) / 2;
+      return `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+    }
+
+    function getMaps() {
+      const pMap = {};
+      const cMap = {};
+      const sMap = {};
+      people.forEach(p => { pMap[p.id] = p; cMap[p.id] = []; });
+      people.forEach(c => {
+        if (c.fatherId && cMap[c.fatherId]) cMap[c.fatherId].push(c.id);
+        if (c.motherId && cMap[c.motherId]) cMap[c.motherId].push(c.id);
+      });
+      people.forEach(p => {
+        const set = new Set(p.siblingIds || []);
+        people.forEach(o => {
+          if (o.id === p.id) return;
+          if ((p.fatherId && p.fatherId === o.fatherId) || (p.motherId && p.motherId === o.motherId)) {
+            set.add(o.id);
+          }
+        });
+        sMap[p.id] = Array.from(set).filter(id => pMap[id]);
+      });
+      return { pMap, cMap, sMap };
+    }
+
+    // FULL LINEAGE HIGHLIGHTING (All ancestors up to VI + All descendants down to I + spouses + siblings of hovered/expanded person)
+    function computeFullLineage(focusId, pMap, cMap, sMap) {
+      if (!focusId || !pMap[focusId]) return null;
+      const ids = new Set([focusId]);
+
+      // Walk UP all ancestors
+      const upQ = [focusId];
+      while (upQ.length) {
+        const cur = pMap[upQ.shift()];
+        if (!cur) continue;
+        [cur.fatherId, cur.motherId].forEach(pid => {
+          if (pid && pMap[pid] && !ids.has(pid)) {
+            ids.add(pid);
+            upQ.push(pid);
+          }
+        });
+      }
+
+      // Walk DOWN all descendants
+      const downQ = [focusId];
+      while (downQ.length) {
+        const cid = downQ.shift();
+        (cMap[cid] || []).forEach(chId => {
+          if (pMap[chId] && !ids.has(chId)) {
+            ids.add(chId);
+            downQ.push(chId);
+          }
+        });
+      }
+
+      // Include direct spouse(s) & siblings of focused person so immediate family cluster glows too
+      const fp = pMap[focusId];
+      (fp.spouseIds || []).forEach(sid => { if (pMap[sid]) ids.add(sid); });
+      (sMap[focusId] || []).forEach(sibId => { if (pMap[sibId]) ids.add(sibId); });
+
+      return ids;
+    }
+
+    function passesFilter(p) {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'direct') return !!p.isDirectAncestor || p.id === 'dmytro';
+      if (p.id === 'dmytro') return true;
+      return p.branch === activeFilter;
+    }
+
+    // Avatar renderer: uses p.photo if set, otherwise tries photos/<id>.jpg automatically, falling back cleanly to initials!
+    function renderAvatarContent(p) {
+      const init = esc(getInitials(p.name));
+      if (p.photo && p.photo.trim() !== '') {
+        return `<img src="${esc(p.photo)}" alt="${esc(p.name)}" draggable="false" onerror="this.outerHTML='<span>${init}</span>'">`;
+      }
+      return `<img src="photos/${esc(p.id)}.jpg" alt="${esc(p.name)}" draggable="false" onerror="this.outerHTML='<span>${init}</span>'">`;
+    }
+
+    function renderFilterBar() {
+      const filters = [
+        { id: 'all', label: `Увесь рід (${people.length})` },
+        { id: 'direct', label: '★ Лише прямі предки Дмитра' },
+        { id: 'paternal', label: 'Батьківська лінія (Берченки / Сухови)' },
+        { id: 'shkrobot_vasko', label: 'Гілка Шкроботів та Васьків' },
+        { id: 'hrynko_rybalko', label: 'Гілка Гриньків, Рибалків, Ляшенків' },
+        { id: 'archive', label: 'Архівні знахідки ДАСО (1924–1937)' }
+      ];
+      document.getElementById('filterBar').innerHTML = filters.map(f =>
+        `<button class="filter-chip ${activeFilter === f.id ? 'active' : ''}" onclick="setFilter('${f.id}')">${esc(f.label)}</button>`
+      ).join('');
+      document.getElementById('totalCountLbl').textContent = `${people.length} осіб у дереві`;
+    }
+
+    function renderLegend() {
+      document.getElementById('legendBox').innerHTML = Object.entries(BRANCH_META).map(([k, v]) =>
+        `<span><i class="leg-dot" style="background:${v.color}"></i>${esc(v.label.split(' (')[0])}</span>`
+      ).join('');
+    }
+
+    function renderSvgAndNodes() {
+      renderFilterBar();
+      const { pMap, cMap, sMap } = getMaps();
+
+      // 1. Build Decorative Oak Background + Generational Guides + Links
+      const tiers = [
+        { gen: 6, y: GEN_Y[6], title: 'VI ПОКОЛІННЯ • Прапрапрадіди (сер. XIX ст., ~1850–1875 • Сповідні розписи 1840 р.)' },
+        { gen: 5, y: GEN_Y[5], title: 'V ПОКОЛІННЯ • Прапрадіди та прапрабабусі (кін. XIX ст. • Козацькі хутори та села Роменського повіту)' },
+        { gen: 4, y: GEN_Y[4], title: 'IV ПОКОЛІННЯ • Прадіди-фронтовики ДСВ, прабабусі та архівні знахідки ДАСО (1920–1945)' },
+        { gen: 3, y: GEN_Y[3], title: 'III ПОКОЛІННЯ • Дідусі, живі бабусі-хранительки роду та їхні брати й сестри' },
+        { gen: 2, y: GEN_Y[2], title: 'II ПОКОЛІННЯ • Батьки, дядьки, тітки та двоюрідні гілки' },
+        { gen: 1, y: GEN_Y[1], title: 'I ПОКОЛІННЯ • Опорна особа дослідження та сучасне покоління роду' }
+      ];
+
+      let svgHtml = `
+        <defs>
+          <linearGradient id="trunkWood" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#3a2514" />
+            <stop offset="55%" stop-color="#56381e" />
+            <stop offset="100%" stop-color="#6f4a29" />
+          </linearGradient>
+          <radialGradient id="emeraldCrown" cx="50%" cy="42%" r="50%">
+            <stop offset="0%" stop-color="#2d6a4f" stop-opacity="0.28" />
+            <stop offset="70%" stop-color="#1b4332" stop-opacity="0.11" />
+            <stop offset="100%" stop-color="#08100c" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="2750" cy="680" rx="2450" ry="620" fill="url(#emeraldCrown)" />
+        <ellipse cx="1050" cy="640" rx="900" ry="430" fill="url(#emeraldCrown)" />
+        <ellipse cx="3950" cy="560" rx="1400" ry="480" fill="url(#emeraldCrown)" />
+        <g opacity="0.34">
+          <path d="M 1920 1740 Q 2085 1690 2105 1590 L 2115 1350 Q 2135 1290 2155 1350 L 2165 1590 Q 2185 1690 2350 1740 Z" fill="url(#trunkWood)" />
+          <path d="M 2120 1420 C 1850 1240, 1380 1180, 1020 1020 C 750 880, 650 680, 680 450" fill="none" stroke="url(#trunkWood)" stroke-width="36" stroke-linecap="round" />
+          <path d="M 2135 1400 C 2120 1160, 2060 920, 2080 680 C 2090 550, 2110 490, 2130 440" fill="none" stroke="url(#trunkWood)" stroke-width="30" stroke-linecap="round" />
+          <path d="M 2150 1420 C 2580 1210, 3280 1140, 3850 840 C 4150 680, 4300 540, 4500 440" fill="none" stroke="url(#trunkWood)" stroke-width="38" stroke-linecap="round" />
+          <path d="M 3780 680 C 3700 460, 3680 310, 3680 180" fill="none" stroke="url(#trunkWood)" stroke-width="22" stroke-linecap="round" />
+        </g>
+      `;
+
+      tiers.forEach(b => {
+        svgHtml += `
+          <g>
+            <line x1="140" y1="${b.y}" x2="${CANVAS_W - 140}" y2="${b.y}" stroke="rgba(216, 178, 110, 0.12)" stroke-width="1.5" stroke-dasharray="10 10" />
+            <text x="170" y="${b.y - 88}" fill="rgba(229, 193, 126, 0.48)" font-size="16" font-weight="bold" letter-spacing="1.5">${esc(b.title)}</text>
+          </g>
+        `;
+      });
+
+      // Bloodline Parent -> Child paths
+      people.forEach(child => {
+        const father = child.fatherId ? pMap[child.fatherId] : null;
+        const mother = child.motherId ? pMap[child.motherId] : null;
+        if (!father && !mother) return;
+        const fromX = (father && mother) ? (father.x + mother.x) / 2 : (father || mother).x;
+        const fromY = (father && mother) ? (father.y + mother.y) / 2 : (father || mother).y + 68;
+        const toX = child.x;
+        const toY = child.y - 68;
+        const bColor = (BRANCH_META[child.branch] || BRANCH_META.root).color;
+        const sw = child.isDirectAncestor ? '3.6' : '2.4';
+        const op = passesFilter(child) ? '0.78' : '0.08';
+        const pIds = [father?.id, mother?.id].filter(Boolean).join(',');
+        svgHtml += `<path class="blood-path" data-child="${esc(child.id)}" data-parents="${esc(pIds)}"
+          d="${createBezier(fromX, fromY, toX, toY)}" stroke="${bColor}" stroke-width="${sw}" opacity="${op}" />`;
+      });
+
+      // Marriage Links
+      const seenPairs = new Set();
+      people.forEach(p => {
+        (p.spouseIds || []).forEach(sid => {
+          const sp = pMap[sid];
+          if (!sp) return;
+          const key = [p.id, sid].sort().join('--');
+          if (seenPairs.has(key)) return;
+          seenPairs.add(key);
+          const mx = (p.x + sp.x) / 2;
+          const my = (p.y + sp.y) / 2;
+          const vis = (passesFilter(p) || passesFilter(sp)) ? '0.95' : '0.1';
+          svgHtml += `
+            <g class="marriage-group" data-p1="${esc(p.id)}" data-p2="${esc(sp.id)}" opacity="${vis}">
+              <line class="marriage-line" x1="${p.x}" y1="${p.y}" x2="${sp.x}" y2="${sp.y}" stroke="#d8b26e" stroke-width="2.8" stroke-dasharray="7 5" />
+              <circle cx="${mx}" cy="${my}" r="12" fill="#15241c" stroke="#d8b26e" stroke-width="2" />
+              <text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="11" fill="#ffd97d">∞</text>
+            </g>
+          `;
+        });
+      });
+
+      svgEl.innerHTML = svgHtml;
+
+      // 2. Build Person Cards (Compact + Inline Expanded View)
+      nodesEl.innerHTML = people.map(p => {
+        const bMeta = BRANCH_META[p.branch] || BRANCH_META.root;
+        const isRoot = p.id === 'dmytro';
+        const isExp = expandedId === p.id;
+        const hasAwards = Array.isArray(p.awards) && p.awards.length > 0;
+        const fVis = passesFilter(p);
+
+        const parents = [p.fatherId, p.motherId].map(id => pMap[id]).filter(Boolean);
+        const spouses = (p.spouseIds || []).map(id => pMap[id]).filter(Boolean);
+        const siblings = (sMap[p.id] || []).map(id => pMap[id]).filter(Boolean);
+        const children = (cMap[p.id] || []).map(id => pMap[id]).filter(Boolean);
+
+        const chipList = (arr, prefix) => arr.map(r =>
+          `<span class="rel-chip" onclick="event.stopPropagation(); jumpToPerson('${esc(r.id)}')">${prefix} ${esc(r.name)}</span>`
+        ).join('');
+
+        return `
+          <div class="person-node ${isRoot ? 'root-node' : ''} ${p.branch === 'archive' ? 'archive-node' : ''} ${isExp ? 'is-expanded' : ''} ${!fVis ? 'dimmed-filter' : ''}"
+               id="node_${esc(p.id)}"
+               data-node-id="${esc(p.id)}"
+               style="left:${p.x}px; top:${p.y}px; border-top-color:${bMeta.color};"
+               onmouseenter="onNodeHover('${esc(p.id)}')"
+               onmouseleave="onNodeLeave()"
+               onclick="onNodeClick(event, '${esc(p.id)}')">
+
+            <!-- КОМПАКТНИЙ ВИГЛЯД НА ДЕРЕВІ -->
+            <div class="compact-view">
+              ${p.isLiving && p.generation >= 3 ? `<span class="badge-living">Жива • Свідок роду</span>` : ''}
+              ${hasAwards ? `<span class="badge-ww2" title="Учасник Другої світової війни">🏅 ДСВ</span>` : ''}
+              ${p.isDirectAncestor && !isRoot ? `<span class="star-direct" title="Прямий кровний предок">★</span>` : ''}
+
+              <div class="avatar-ring" style="background:linear-gradient(135deg, ${bMeta.color}, #d8b26e);">
+                <div class="avatar-inner">
+                  ${renderAvatarContent(p)}
+                </div>
+                <span class="photo-cam-dot" title="Місце для фото (photos/${esc(p.id)}.jpg)">📷</span>
+              </div>
+
+              <div class="card-name">${esc(p.name)}</div>
+              ${p.maidenName ? `<div class="card-maiden">(дівоче: ${esc(p.maidenName)})</div>` : ''}
+              <div class="card-dates">${esc(p.birth || '?')}${p.death ? ' — ' + esc(p.death) : (p.isLiving ? ' • живий(-а)' : '')}</div>
+              ${p.birthPlace ? `<div class="card-place">📍 ${esc(p.birthPlace)}</div>` : ''}
+            </div>
+
+            <!-- РОЗГОРНУТЕ ДОСЬЄ ВСЕРЕДИНІ ВУЗЛА ПРИ НАТИСКАННІ -->
+            <div class="expanded-view" onclick="event.stopPropagation()">
+              <div class="exp-top">
+                <div class="exp-photo-col">
+                  <div class="exp-avatar-ring" style="background:linear-gradient(135deg, ${bMeta.color}, #d8b26e);">
+                    <div class="avatar-inner" style="font-size:1.25rem;">
+                      ${renderAvatarContent(p)}
+                    </div>
+                  </div>
+                  <label class="exp-upload-lbl" title="Вибрати фото з комп'ютера або телефона">
+                    📷 Фото
+                    <input type="file" accept="image/*" style="display:none" onchange="uploadPhotoFor('${esc(p.id)}', this.files[0])">
+                  </label>
+                </div>
+
+                <div class="exp-head-info">
+                  <div class="exp-tags">
+                    <span class="exp-tag" style="border:1px solid ${bMeta.color};">${esc(bMeta.label.split(' (')[0])}</span>
+                    <span class="exp-tag">${p.generation} пок.</span>
+                    ${p.isDirectAncestor ? `<span class="exp-tag" style="background:rgba(245,158,11,0.25);">★ Прямий предок</span>` : ''}
+                  </div>
+                  <div class="exp-title">${esc(p.name)}</div>
+                  ${p.maidenName ? `<div style="font-size:11px; color:#fcd34d; font-style:italic;">Дівоче прізвище: ${esc(p.maidenName)}</div>` : ''}
+                  <div class="exp-status">✔ ${esc(p.status || 'Родинні дані')}</div>
+                </div>
+
+                <button class="exp-close-btn" onclick="collapseCard()" title="Згорнути картку">✕</button>
+              </div>
+
+              <div class="exp-scroll">
+                <div class="exp-box">
+                  <div class="exp-box-title">📅 Дати й географія життя</div>
+                  <div><span style="color:#a7f3d0;">Народження:</span> <strong>${esc(p.birth || 'уточнюється')}</strong>${p.birthPlace ? ' — 📍 ' + esc(p.birthPlace) : ''}</div>
+                  <div style="margin-top:3px;"><span style="color:#a7f3d0;">Смерть / статус:</span> <strong>${p.isLiving ? 'Нині живий(-а)' : esc(p.death || 'уточнюється')}</strong>${p.deathPlace ? ' — ⚱️ ' + esc(p.deathPlace) : ''}</div>
+                </div>
+
+                ${(hasAwards || p.militaryBio) ? `
+                  <div class="exp-box military">
+                    <div class="exp-box-title">🎖 Бойовий шлях та нагороди (ДСВ)</div>
+                    ${hasAwards ? `<div style="margin-bottom:5px;">${p.awards.map(a => `<span class="award-pill">${esc(a)}</span>`).join('')}</div>` : ''}
+                    ${p.militaryBio ? `<div style="white-space:pre-line; color:#fef3c7;">${esc(p.militaryBio)}</div>` : ''}
+                  </div>
+                ` : ''}
+
+                <div class="exp-box">
+                  <div class="exp-box-title">👥 Родинні зв’язки (натисніть для переходу)</div>
+                  ${parents.length ? `<div class="rel-group"><span style="color:#a7f3d0;">Батьки:</span> ${chipList(parents, '↑')}</div>` : ''}
+                  ${spouses.length ? `<div class="rel-group"><span style="color:#a7f3d0;">Подружжя:</span> ${chipList(spouses, '∞')}</div>` : ''}
+                  ${siblings.length ? `<div class="rel-group"><span style="color:#a7f3d0;">Брати/сестри:</span> ${chipList(siblings, '↔')}</div>` : ''}
+                  ${children.length ? `<div class="rel-group"><span style="color:#a7f3d0;">Діти:</span> ${chipList(children, '↓')}</div>` : ''}
+                  ${(!parents.length && !spouses.length && !siblings.length && !children.length) ? `<div style="color:rgba(167,243,208,0.55); font-style:italic;">Окремий архівний запис (очікує прив’язки)</div>` : ''}
+                </div>
+
+                <div class="exp-box">
+                  <div class="exp-box-title">📖 Історичні відомості та факти</div>
+                  <div style="white-space:pre-line;">${esc(p.notes || 'Додаткові нотатки відсутні.')}</div>
+                </div>
+
+                <div class="exp-box" style="background:#0d1812; border-color:rgba(229,169,60,0.3);">
+                  <div class="exp-box-title">📜 Архівне джерело та шифр</div>
+                  <div><span style="color:#a7f3d0;">Джерело:</span> ${esc(p.source || 'Родинні свідчення')}</div>
+                  ${p.archiveRef ? `<div><span class="archive-code">${esc(p.archiveRef)}</span></div>` : ''}
+                  ${p.link ? `<a class="ext-link" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">↗ Відкрити першоджерело / скан</a>` : ''}
+                </div>
+              </div>
+
+              <div class="exp-actions">
+                <button class="exp-act-btn edit" onclick="openEditModal('${esc(p.id)}')">✏️ Редагувати</button>
+                <button class="exp-act-btn" onclick="openAddModal('parent', '${esc(p.id)}')">＋ Предок</button>
+                <button class="exp-act-btn" onclick="openAddModal('spouse', '${esc(p.id)}')">＋ Подружжя</button>
+                <button class="exp-act-btn" onclick="openAddModal('child', '${esc(p.id)}')">＋ Дитина</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateLineageHighlight();
+    }
+
+    // Fast DOM-class highlight updater on hover (no full re-render lag!)
+    function updateLineageHighlight() {
+      const focusId = hoveredId || expandedId;
+      const { pMap, cMap, sMap } = getMaps();
+      const lin = computeFullLineage(focusId, pMap, cMap, sMap);
+
+      document.querySelectorAll('.person-node').forEach(el => {
+        const nid = el.getAttribute('data-node-id');
+        el.classList.toggle('in-lineage', !!(lin && lin.has(nid)));
+        el.classList.toggle('dimmed-rel', !!(lin && !lin.has(nid) && expandedId !== nid));
+      });
+
+      document.querySelectorAll('.blood-path').forEach(path => {
+        if (!lin) {
+          path.classList.remove('highlighted');
+          const ch = pMap[path.getAttribute('data-child')];
+          path.setAttribute('opacity', (ch && passesFilter(ch)) ? '0.78' : '0.08');
+          return;
+        }
+        const cid = path.getAttribute('data-child');
+        const pids = (path.getAttribute('data-parents') || '').split(',').filter(Boolean);
+        const isHigh = lin.has(cid) && pids.some(pid => lin.has(pid));
+        path.classList.toggle('highlighted', isHigh);
+        path.setAttribute('opacity', isHigh ? '1' : '0.14');
+      });
+
+      document.querySelectorAll('.marriage-group').forEach(g => {
+        const p1 = g.getAttribute('data-p1');
+        const p2 = g.getAttribute('data-p2');
+        const line = g.querySelector('.marriage-line');
+        if (!lin) {
+          line.classList.remove('highlighted');
+          return;
+        }
+        const isHigh = lin.has(p1) && lin.has(p2);
+        line.classList.toggle('highlighted', isHigh);
+      });
+    }
+
+    window.onNodeHover = function(id) {
+      if (draggingNodeId) return;
+      hoveredId = id;
+      updateLineageHighlight();
+    };
+
+    window.onNodeLeave = function() {
+      hoveredId = null;
+      updateLineageHighlight();
+    };
+
+    window.onNodeClick = function(e, id) {
+      e.stopPropagation();
+      if (hasDragged || dragNodeMode) return;
+      if (expandedId === id) {
+        collapseCard();
+      } else {
+        expandedId = id;
+        renderSvgAndNodes();
+        ensureCardVisible(id);
+      }
+    };
+
+    window.collapseCard = function() {
+      expandedId = null;
+      renderSvgAndNodes();
+    };
+
+    window.jumpToPerson = function(id) {
+      expandedId = id;
+      renderSvgAndNodes();
+      centerOnPerson(id, Math.max(transform.scale, 0.78));
+    };
+
+    window.setFilter = function(fid) {
+      activeFilter = fid;
+      renderSvgAndNodes();
+    };
+
+    function applyTransform(smooth = false) {
+      stageEl.style.transition = smooth ? 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      stageEl.style.transform = `translate(${transform.x}px, ${transform.y}px) scale(${transform.scale})`;
+      document.getElementById('zoomPct').textContent = Math.round(transform.scale * 100) + '%';
+    }
+
+    function centerOnPerson(id, targetScale = 0.85) {
+      const p = people.find(x => x.id === id);
+      if (!p) return;
+      const rect = viewportEl.getBoundingClientRect();
+      transform.scale = targetScale;
+      transform.x = rect.width / 2 - p.x * targetScale;
+      transform.y = rect.height / 2 - p.y * targetScale;
+      applyTransform(true);
+    }
+
+    function ensureCardVisible(id) {
+      const p = people.find(x => x.id === id);
+      if (!p) return;
+      const rect = viewportEl.getBoundingClientRect();
+      const sx = p.x * transform.scale + transform.x;
+      const sy = p.y * transform.scale + transform.y;
+      const padX = 220, padY = 250;
+      if (sx < padX) transform.x += (padX - sx);
+      if (sx > rect.width - padX) transform.x -= (sx - (rect.width - padX));
+      if (sy < padY) transform.y += (padY - sy);
+      if (sy > rect.height - padY) transform.y -= (sy - (rect.height - padY));
+      applyTransform(true);
+    }
+
+    function fitAllTree(smooth = true) {
+      if (!people.length) return;
+      const rect = viewportEl.getBoundingClientRect();
+      const xs = people.map(p => p.x);
+      const ys = people.map(p => p.y);
+      const minX = Math.min(...xs) - 220;
+      const maxX = Math.max(...xs) + 220;
+      const minY = Math.min(...ys) - 150;
+      const maxY = Math.max(...ys) + 190;
+      const sc = Math.min(Math.max(Math.min(rect.width / (maxX - minX), rect.height / (maxY - minY)) * 0.94, 0.18), 1.15);
+      transform.scale = sc;
+      transform.x = rect.width / 2 - ((minX + maxX) / 2) * sc;
+      transform.y = rect.height / 2 - ((minY + maxY) / 2) * sc;
+      applyTransform(smooth);
+    }
+
+    // Pan & Node Dragging
+    viewportEl.addEventListener('pointerdown', e => {
+      if (e.target.closest('[data-ui="true"]') || e.target.closest('.expanded-view')) return;
+      const nodeEl = e.target.closest('[data-node-id]');
+      if (dragNodeMode && nodeEl) {
+        draggingNodeId = nodeEl.getAttribute('data-node-id');
+        hasDragged = false;
+        panStart = { x: e.clientX, y: e.clientY };
+        return;
+      }
+      isPanning = true;
+      hasDragged = false;
+      panStart = { x: e.clientX - transform.x, y: e.clientY - transform.y };
+      viewportEl.classList.add('panning');
+    });
+
+    window.addEventListener('pointermove', e => {
+      if (draggingNodeId) {
+        const dx = (e.clientX - panStart.x) / transform.scale;
+        const dy = (e.clientY - panStart.y) / transform.scale;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) hasDragged = true;
+        panStart = { x: e.clientX, y: e.clientY };
+        const p = people.find(x => x.id === draggingNodeId);
+        if (p) {
+          p.x = Math.round(p.x + dx);
+          p.y = Math.round(p.y + dy);
+          persistLocal();
+          renderSvgAndNodes();
+        }
+        return;
+      }
+      if (!isPanning) return;
+      const nx = e.clientX - panStart.x;
+      const ny = e.clientY - panStart.y;
+      if (Math.abs(nx - transform.x) > 4 || Math.abs(ny - transform.y) > 4) hasDragged = true;
+      transform.x = nx;
+      transform.y = ny;
+      applyTransform(false);
+    });
+
+    window.addEventListener('pointerup', e => {
+      if (isPanning && !hasDragged && !e.target.closest('[data-node-id"]') && !e.target.closest('.person-node')) {
+        if (expandedId) collapseCard();
+      }
+      isPanning = false;
+      draggingNodeId = null;
+      viewportEl.classList.remove('panning');
+    });
+
+    viewportEl.addEventListener('wheel', e => {
+      if (e.target.closest('.exp-scroll')) return;
+      e.preventDefault();
+      const rect = viewportEl.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const nextScale = Math.min(Math.max(transform.scale * factor, 0.16), 2.3);
+      const ratio = nextScale / transform.scale;
+      transform.x = mx - (mx - transform.x) * ratio;
+      transform.y = my - (my - transform.y) * ratio;
+      transform.scale = nextScale;
+      applyTransform(false);
+    }, { passive: false });
+
+    // Photo upload & compression
+    window.uploadPhotoFor = function(personId, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxS = 280;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxS) { h = Math.round(h * maxS / w); w = maxS; }
+          else if (h >= w && h > maxS) { w = Math.round(w * maxS / h); h = maxS; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const p = people.find(x => x.id === personId);
+          if (p) {
+            p.photo = dataUrl;
+            persistLocal();
+            renderSvgAndNodes();
+            showToast('Портрет оновлено! Натисніть «💾 Зберегти HTML», щоб зашити його у файл.');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // Edit & Add Modals
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalCard = document.getElementById('modalCard');
+
+    window.closeModal = function() {
+      modalOverlay.classList.remove('open');
+    };
+
+    window.openEditModal = function(id) {
+      const p = people.find(x => x.id === id);
+      if (!p) return;
+      const others = people.filter(x => x.id !== p.id);
+      const opts = (selId) => `<option value="">— Не вказано —</option>` + others.map(o =>
+        `<option value="${esc(o.id)}" ${o.id === selId ? 'selected' : ''}>[${o.generation} пок.] ${esc(o.name)}</option>`
+      ).join('');
+
+      modalCard.innerHTML = `
+        <div class="modal-head">
+          <h3>✏️ Редагувати: ${esc(p.name)}</h3>
+          <button class="exp-close-btn" style="position:static;" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div>
+            <label class="f-lbl">Повне ім’я (ПІБ)</label>
+            <input class="f-inp" id="ed_name" value="${esc(p.name)}">
+          </div>
+          <div class="f-grid-3">
+            <div>
+              <label class="f-lbl">Дівоче прізвище</label>
+              <input class="f-inp" id="ed_maiden" value="${esc(p.maidenName)}">
+            </div>
+            <div>
+              <label class="f-lbl">Покоління</label>
+              <input class="f-inp" type="number" min="1" max="10" id="ed_gen" value="${p.generation}">
+            </div>
+            <div>
+              <label class="f-lbl">Гілка роду</label>
+              <select class="f-inp" id="ed_branch">
+                ${Object.entries(BRANCH_META).map(([k, v]) => `<option value="${k}" ${p.branch === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="f-grid-2">
+            <div>
+              <label class="f-lbl">Дата народження</label>
+              <input class="f-inp" id="ed_birth" value="${esc(p.birth)}">
+            </div>
+            <div>
+              <label class="f-lbl">Місце народження</label>
+              <input class="f-inp" id="ed_bplace" value="${esc(p.birthPlace)}">
+            </div>
+          </div>
+          <div class="f-grid-2">
+            <div>
+              <label class="f-lbl">Дата смерті (залиште порожнім, якщо живий)</label>
+              <input class="f-inp" id="ed_death" value="${esc(p.death)}">
+            </div>
+            <div>
+              <label class="f-lbl">Місце смерті / поховання</label>
+              <input class="f-inp" id="ed_dplace" value="${esc(p.deathPlace)}">
+            </div>
+          </div>
+          <div class="f-grid-2">
+            <div>
+              <label class="f-lbl">Батько</label>
+              <select class="f-inp" id="ed_father">${opts(p.fatherId)}</select>
+            </div>
+            <div>
+              <label class="f-lbl">Мати</label>
+              <select class="f-inp" id="ed_mother">${opts(p.motherId)}</select>
+            </div>
+          </div>
+          <div class="f-grid-2">
+            <div>
+              <label class="f-lbl">Шлях до фото (напр. photos/${esc(p.id)}.jpg)</label>
+              <input class="f-inp" id="ed_photo" value="${esc(p.photo)}" placeholder="photos/${esc(p.id)}.jpg">
+            </div>
+            <div>
+              <label class="f-lbl">Статус / живий(-а)</label>
+              <select class="f-inp" id="ed_living">
+                <option value="false" ${!p.isLiving ? 'selected' : ''}>Не серед живих / історична особа</option>
+                <option value="true" ${p.isLiving ? 'selected' : ''}>Нині живий(-а)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="f-lbl">Архівний шифр (ДАСО / ЦАМО / ЦДІАК)</label>
+            <input class="f-inp" id="ed_arch" value="${esc(p.archiveRef)}">
+          </div>
+          <div>
+            <label class="f-lbl">Історичні відомості та родинні факти</label>
+            <textarea class="f-inp" rows="4" id="ed_notes">${esc(p.notes)}</textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          ${p.id !== 'dmytro' ? `<button class="btn-danger" onclick="deletePerson('${esc(p.id)}')">🗑 Видалити</button>` : ''}
+          <button class="btn-pill" onclick="closeModal()">Скасувати</button>
+          <button class="btn-pill emerald" onclick="saveEditPerson('${esc(p.id)}')">💾 Зберегти зміни</button>
+        </div>
+      `;
+      modalOverlay.classList.add('open');
+    };
+
+    window.saveEditPerson = function(id) {
+      const p = people.find(x => x.id === id);
+      if (!p) return;
+      p.name = document.getElementById('ed_name').value.trim() || p.name;
+      p.maidenName = document.getElementById('ed_maiden').value.trim();
+      p.generation = Number(document.getElementById('ed_gen').value) || p.generation;
+      p.branch = document.getElementById('ed_branch').value;
+      p.birth = document.getElementById('ed_birth').value.trim();
+      p.birthPlace = document.getElementById('ed_bplace').value.trim();
+      p.death = document.getElementById('ed_death').value.trim();
+      p.deathPlace = document.getElementById('ed_dplace').value.trim();
+      p.fatherId = document.getElementById('ed_father').value;
+      p.motherId = document.getElementById('ed_mother').value;
+      p.photo = document.getElementById('ed_photo').value.trim();
+      p.isLiving = document.getElementById('ed_living').value === 'true';
+      p.archiveRef = document.getElementById('ed_arch').value.trim();
+      p.notes = document.getElementById('ed_notes').value.trim();
+
+      persistLocal();
+      closeModal();
+      renderSvgAndNodes();
+      showToast(`Збережено: ${p.name}`);
+    };
+
+    window.deletePerson = function(id) {
+      if (id === 'dmytro' || !confirm('Видалити цю картку з дерева?')) return;
+      people = people.filter(p => p.id !== id).map(p => ({
+        ...p,
+        fatherId: p.fatherId === id ? '' : p.fatherId,
+        motherId: p.motherId === id ? '' : p.motherId,
+        spouseIds: (p.spouseIds || []).filter(s => s !== id),
+        siblingIds: (p.siblingIds || []).filter(s => s !== id)
+      }));
+      if (expandedId === id) expandedId = null;
+      persistLocal();
+      closeModal();
+      renderSvgAndNodes();
+      showToast('Картку видалено');
+    };
+
+    window.openAddModal = function(relType = 'parent', anchorId = '') {
+      const anchor = people.find(x => x.id === (anchorId || expandedId));
+      const gen = anchor
+        ? (relType === 'parent' ? Math.min(7, anchor.generation + 1) : relType === 'child' ? Math.max(1, anchor.generation - 1) : anchor.generation)
+        : 4;
+
+      modalCard.innerHTML = `
+        <div class="modal-head">
+          <h3>＋ Додати нову особу / архівну знахідку</h3>
+          <button class="exp-close-btn" style="position:static;" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="f-grid-2">
+            <div>
+              <label class="f-lbl">Пов’язати з особою</label>
+              <select class="f-inp" id="ad_anchor">
+                <option value="">Окремо (без прив’язки)</option>
+                ${people.map(p => `<option value="${esc(p.id)}" ${anchor && p.id === anchor.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="f-lbl">Тип зв’язку</label>
+              <select class="f-inp" id="ad_rel">
+                <option value="parent" ${relType === 'parent' ? 'selected' : ''}>Батько / Мати (предок вище)</option>
+                <option value="spouse" ${relType === 'spouse' ? 'selected' : ''}>Чоловік / Дружина</option>
+                <option value="sibling" ${relType === 'sibling' ? 'selected' : ''}>Брат / Сестра</option>
+                <option value="child" ${relType === 'child' ? 'selected' : ''}>Син / Донька</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="f-lbl">Повне ім’я (ПІБ) *</label>
+            <input class="f-inp" id="ad_name" placeholder="Наприклад: Рибалко Іван Тимофійович">
+          </div>
+          <div class="f-grid-3">
+            <div>
+              <label class="f-lbl">Дівоче прізвище</label>
+              <input class="f-inp" id="ad_maiden">
+            </div>
+            <div>
+              <label class="f-lbl">Покоління</label>
+              <input class="f-inp" type="number" min="1" max="10" id="ad_gen" value="${gen}">
+            </div>
+            <div>
+              <label class="f-lbl">Гілка</label>
+              <select class="f-inp" id="ad_branch">
+                ${Object.entries(BRANCH_META).map(([k, v]) => `<option value="${k}" ${(anchor?.branch || 'hrynko_rybalko') === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="f-grid-2">
+            <div>
+              <label class="f-lbl">Дата народження</label>
+              <input class="f-inp" id="ad_birth">
+            </div>
+            <div>
+              <label class="f-lbl">Село / місце народження</label>
+              <input class="f-inp" id="ad_bplace" value="${esc(anchor?.birthPlace || '')}">
+            </div>
+          </div>
+          <div>
+            <label class="f-lbl">Архівний шифр (ДАСО / ЦАМО / ЦДІАК)</label>
+            <input class="f-inp" id="ad_arch" placeholder="напр. ДАСО, Ф. Р-7720, оп. 13, спр. 157">
+          </div>
+          <div>
+            <label class="f-lbl">Нотатки</label>
+            <textarea class="f-inp" rows="3" id="ad_notes"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn-pill" onclick="closeModal()">Скасувати</button>
+          <button class="btn-pill emerald" onclick="createNewPerson()">＋ Додати на дерево</button>
+        </div>
+      `;
+      modalOverlay.classList.add('open');
+    };
+
+    window.createNewPerson = function() {
+      const name = document.getElementById('ad_name').value.trim();
+      if (!name) { alert('Введіть ПІБ особи'); return; }
+      const anchorId = document.getElementById('ad_anchor').value;
+      const relType = document.getElementById('ad_rel').value;
+      const anchor = people.find(x => x.id === anchorId);
+      const gen = Number(document.getElementById('ad_gen').value) || 4;
+      const newId = 'p_' + Date.now();
+
+      const newP = {
+        id: newId,
+        name,
+        maidenName: document.getElementById('ad_maiden').value.trim(),
+        birth: document.getElementById('ad_birth').value.trim(),
+        birthPlace: document.getElementById('ad_bplace').value.trim(),
+        death: '',
+        deathPlace: '',
+        status: 'Родинні дані / Архівна знахідка',
+        confidence: 'Висока',
+        generation: gen,
+        branch: document.getElementById('ad_branch').value,
+        isDirectAncestor: !!(anchor && anchor.isDirectAncestor && relType === 'parent'),
+        isLiving: false,
+        x: anchor ? anchor.x + (relType === 'spouse' ? 235 : 210) : 2200,
+        y: GEN_Y[gen] || 435,
+        fatherId: (relType === 'child' && anchor) ? anchor.id : (relType === 'sibling' && anchor ? anchor.fatherId : ''),
+        motherId: (relType === 'sibling' && anchor) ? anchor.motherId : '',
+        spouseIds: (relType === 'spouse' && anchor) ? [anchor.id] : [],
+        siblingIds: (relType === 'sibling' && anchor) ? [anchor.id] : [],
+        photo: '',
+        awards: [],
+        militaryBio: '',
+        source: 'Додано під час дослідження',
+        archiveRef: document.getElementById('ad_arch').value.trim(),
+        link: '',
+        notes: document.getElementById('ad_notes').value.trim()
+      };
+
+      if (anchor) {
+        if (relType === 'parent') {
+          if (!anchor.fatherId) anchor.fatherId = newId;
+          else if (!anchor.motherId) anchor.motherId = newId;
+        } else if (relType === 'spouse') {
+          anchor.spouseIds = Array.from(new Set([...(anchor.spouseIds || []), newId]));
+        } else if (relType === 'sibling') {
+          anchor.siblingIds = Array.from(new Set([...(anchor.siblingIds || []), newId]));
+        }
+      }
+
+      people.push(newP);
+      persistLocal();
+      closeModal();
+      expandedId = newId;
+      renderSvgAndNodes();
+      centerOnPerson(newId, 0.85);
+      showToast(`Додано до родоводу: ${newP.name}`);
+    };
+
+    // Live Search bindings
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchDropdown = document.getElementById('searchDropdown');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.style.display = q ? 'block' : 'none';
+      if (!q) { searchDropdown.classList.remove('open'); return; }
+      const matches = people.filter(p =>
+        `${p.name} ${p.maidenName || ''} ${p.birthPlace || ''} ${p.deathPlace || ''} ${p.notes || ''} ${p.militaryBio || ''} ${p.archiveRef || ''}`.toLowerCase().includes(q)
+      );
+      if (!matches.length) {
+        searchDropdown.innerHTML = `<div style="padding:10px 14px; font-size:12px; color:rgba(167,243,208,0.6);">Нічого не знайдено</div>`;
+      } else {
+        searchDropdown.innerHTML = matches.map(p => `
+          <button class="search-item" onclick="selectSearchResult('${esc(p.id)}')">
+            <div style="min-width:0;">
+              <div class="search-item-title">${esc(p.name)} ${p.maidenName ? '(' + esc(p.maidenName) + ')' : ''}</div>
+              <div class="search-item-sub">${esc(p.birth || '?')} • ${esc(p.birthPlace || 'місце уточнюється')}</div>
+            </div>
+            <span class="search-item-gen">${p.generation} пок.</span>
+          </button>
+        `).join('');
+      }
+      searchDropdown.classList.add('open');
+    });
+
+    searchClear.onclick = () => {
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      searchDropdown.classList.remove('open');
+    };
+
+    window.selectSearchResult = function(id) {
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      searchDropdown.classList.remove('open');
+      expandedId = id;
+      renderSvgAndNodes();
+      centerOnPerson(id, 0.88);
+    };
+
+    // Toolbar buttons
+    document.getElementById('btnAddPerson').onclick = () => openAddModal('parent', expandedId || '');
+    document.getElementById('btnDragMode').onclick = function() {
+      dragNodeMode = !dragNodeMode;
+      this.classList.toggle('active-mode', dragNodeMode);
+      this.textContent = dragNodeMode ? '✥ Рух карток: УВІМК' : '✥ Рухати картки';
+      viewportEl.classList.toggle('drag-mode', dragNodeMode);
+      if (dragNodeMode && expandedId) collapseCard();
+    };
+
+    // Export tree_data.json (100% compatible with user's local Python server!)
+    document.getElementById('btnExportJson').onclick = () => {
+      const blob = new Blob([JSON.stringify({ people }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tree_data.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Завантажено tree_data.json');
+    };
+
+    // Export standalone index.html with clean RODOVID_DATA_START..END block
+    document.getElementById('btnSaveHtml').onclick = () => {
+      const prevExp = expandedId;
+      expandedId = null;
+      hoveredId = null;
+
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#nodesContainer').innerHTML = '';
+      clone.querySelector('#treeSvg').innerHTML = '';
+      clone.querySelector('#modalOverlay').classList.remove('open');
+      clone.querySelector('#toastBox').classList.remove('show');
+      clone.querySelector('#rodovidDataBlock').textContent =
+        '\n/* === RODOVID_DATA_START === */\nwindow.RODOVID_INITIAL_PEOPLE = ' +
+        JSON.stringify(people, null, 2) +
+        ';\n/* === RODOVID_DATA_END === */\n  ';
+
+      const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+
+      expandedId = prevExp;
+      renderSvgAndNodes();
+      showToast('Завантажено готовий index.html для GitHub Pages / Telegram!');
+    };
+
+    document.getElementById('inpImportJson').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const list = Array.isArray(parsed) ? parsed : parsed?.people;
+          if (Array.isArray(list) && list.length && list[0].id) {
+            people = list;
+            persistLocal();
+            renderSvgAndNodes();
+            fitAllTree(true);
+            showToast(`Імпортовано осіб: ${list.length}`);
+          }
+        } catch (err) { alert('Помилка читання JSON'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnReset').onclick = () => {
+      if (!confirm(`Скинути локальні правки браузера до повної бази у файлі (${window.RODOVID_INITIAL_PEOPLE.length} осіб)?`)) return;
+      people = JSON.parse(JSON.stringify(window.RODOVID_INITIAL_PEOPLE));
+      localStorage.removeItem(STORAGE_KEY);
+      expandedId = null;
+      renderSvgAndNodes();
+      fitAllTree(true);
+      showToast(`Базу відновлено (${people.length} осіб)`);
+    };
+
+    document.getElementById('btnZoomIn').onclick = () => { transform.scale = Math.min(2.3, transform.scale * 1.18); applyTransform(true); };
+    document.getElementById('btnZoomOut').onclick = () => { transform.scale = Math.max(0.16, transform.scale * 0.84); applyTransform(true); };
+    document.getElementById('btnCenterDmytro').onclick = () => centerOnPerson('dmytro', 0.88);
+    document.getElementById('btnFitAll').onclick = () => fitAllTree(true);
+
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal();
+        if (expandedId) collapseCard();
+      }
+    });
+
+    // Initial render
+    renderLegend();
+    renderSvgAndNodes();
+    setTimeout(() => fitAllTree(false), 50);
+  </script>
+</body>
+</html>
